@@ -1,137 +1,855 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>ABDUL & CO — We power homes, grow brands & build websites</title>
-<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500&family=Inter:wght@400;500;600;800&display=swap" rel="stylesheet">
-<style>
-*{margin:0;box-sizing:border-box}html{scroll-behavior:auto}body{background:#F5F3EE;color:#111;font-family:Inter,system-ui,sans-serif;overflow-x:hidden}
-.serif{font-family:Fraunces,Georgia,serif}
-/* fixed hand stage behind frosted blur */
-#stage{position:fixed;inset:0;z-index:0;overflow:hidden;background:radial-gradient(60% 50% at 50% 38%,#fff 0,#F5F3EE 70%)}
-#handUp{position:absolute;width:min(30vw,380px);left:0;top:0;opacity:1;will-change:transform;transform-origin:62% 3%;filter:drop-shadow(0 20px 40px rgba(80,100,140,.25))}
-#handPoint{position:absolute;width:min(72vw,980px);left:-6%;top:50%;transform:translateY(-50%);opacity:0;transform-origin:18% 42%;will-change:transform,opacity}
-#blur{display:none}
-main{position:fixed;inset:0;z-index:2}#spacer{height:380vh}
-section{position:absolute;inset:0;padding:110px 5vw 70px}#chapter{opacity:0;pointer-events:none}
-/* nav */
-nav{position:fixed;top:0;left:0;right:0;z-index:10;height:74px;pointer-events:none}
-nav .half{position:absolute;top:0;height:74px;width:calc(50% - 190px);background:#0a0a0a;pointer-events:auto;display:flex;align-items:center;gap:26px;padding:0 34px;color:#fff;font-size:15px}
-nav .l{left:0;border-radius:0 0 28px 0}nav .r{right:0;border-radius:0 0 0 28px;justify-content:flex-end}
-nav a{color:#fff;text-decoration:none}nav .dot{opacity:.6}
-#brand{position:absolute;left:50%;top:16px;transform:translateX(-50%);font-size:34px;letter-spacing:.02em;pointer-events:auto;white-space:nowrap}
-.pill{background:#9B7BFF;color:#fff;border-radius:999px;padding:11px 22px;font-weight:600}
-/* hero */
-.words{position:absolute;left:5vw;top:42%;font-weight:800;font-size:clamp(24px,2.6vw,38px);line-height:1.55}
-.words .e{color:#2563EB;margin-left:34px}.words .w{margin-left:12px}
-h1{position:absolute;left:50%;top:50%;transform:translate(-38%,-52%);width:min(920px,72vw);text-align:center;font-weight:500;font-size:clamp(44px,7.2vw,108px);line-height:1.08;letter-spacing:-.01em}
-.proof{position:absolute;bottom:34px;font-size:14px;font-weight:600;color:#33475E}.pl{left:5vw}.pr{right:5vw}
-/* chapter */
-#chapter{height:100svh}
-.chip{position:absolute;width:64px;height:64px;border-radius:16px;background:#fff;border:1px solid #ddd;display:grid;place-items:center;font-weight:800;font-size:20px;color:#999;transition:.3s;z-index:3}
-.chip.on{background:#FF4D2E;color:#fff;border-color:#FF4D2E;transform:scale(1.12) rotate(-4deg)}
-#chapBox{position:absolute;right:6vw;top:26%;width:min(560px,44vw)}
-#chapLabel{display:inline-block;background:#111;color:#fff;padding:4px 10px;font-size:12px;letter-spacing:.14em;font-weight:700}
-#chapBox h2{font-size:clamp(40px,5vw,76px);font-weight:500;line-height:1.05;margin:18px 0}
-#chapBox p{font-size:18px;line-height:1.6;color:#444;max-width:480px}
-#rail{position:absolute;bottom:44px;right:6vw;display:flex;gap:10px;align-items:center;font-size:13px;font-weight:700}
-#rail i{width:34px;height:34px;border:1px solid #ccc;border-radius:9px;display:grid;place-items:center;font-style:normal;color:#999;background:rgba(255,255,255,.6)}
-#rail i.on{background:#FF4D2E;color:#fff;border-color:#FF4D2E}
-@media(max-width:700px){nav .half{width:calc(50% - 70px);padding:0 16px;gap:12px;font-size:13px}nav .hide{display:none}#brand{font-size:20px;top:24px}h1{transform:translate(-50%,-58%);width:92vw}.words{top:auto;bottom:110px;font-size:22px}#handUp{width:92vw}#chapBox{right:5vw;width:88vw;top:20%}#handPoint{width:130vw;left:-30%}}
-</style></head><body>
-<div id="stage"><img id="handUp" src="assets/hand-up.webp" alt=""></div>
-<div id="blur"></div>
-<nav><div class="half l"><a href="#">About</a><span class="dot hide">·</span><a class="hide" href="#">Services</a><span class="dot hide">·</span><a class="hide" href="#">Work</a></div>
-<div id="brand" class="serif">ABDUL &amp; CO</div>
-<div class="half r"><a class="hide" href="#">Journal</a><span class="dot hide">·</span><a class="hide" href="#">Contact</a><a class="pill" href="#">Let's talk</a></div></nav>
-<main>
-<section id="hero">
-<div class="words"><div>Media</div><div class="e">Electrical</div><div class="w">Web</div></div>
-<h1 class="serif">We power homes,<br>grow brands<br>&amp; build websites.</h1>
-<div class="proof pl">5.1L+ Facebook followers</div><div class="proof pr">476+ posts · Bengaluru</div>
-</section>
-<section id="chapter">
-<div id="chips"></div>
-<div id="chapBox"><span id="chapLabel">CHAPTER 01</span> <span style="letter-spacing:.14em;font-size:12px" id="chapKicker">HOW WE WORK</span>
-<h2 class="serif" id="chapTitle">It starts with a message.</h2><p id="chapText">Tell us on WhatsApp — a home to power, a brand to grow, or a website to build. One message, no forms, no waiting rooms.</p></div>
-<div id="rail"></div>
-</section>
-</main><div id="spacer"></div>
-<script src="assets/js/gsap.min.js"></script>
-<script src="assets/js/ScrollTrigger.min.js"></script>
-<script src="assets/js/lenis.min.js"></script>
-<script>
-gsap.registerPlugin(ScrollTrigger);
-const lenis=new Lenis({lerp:.09,syncTouch:false});
-lenis.on('scroll',ScrollTrigger.update);
-gsap.ticker.add(t=>lenis.raf(t*1000));gsap.ticker.lagSmoothing(0);
-/* fingertip = cursor, free follow; scroll rotates same hand horizontal in place */
-const hand=document.getElementById('handUp');let mx=innerWidth*.62,my=innerHeight*.42,cx=mx,cy=my,tilt=0,prog=0;
-addEventListener('pointermove',e=>{tilt=gsap.utils.clamp(-18,18,(e.clientX-mx)*.08);mx=e.clientX;my=e.clientY;});
-const steps=[
-['CHAPTER 01','It starts with a message.','Tell us on WhatsApp — a home to power, a brand to grow, or a website to build. One message, no forms, no waiting rooms.'],
-['CHAPTER 02','We visit & check.','Electrical: we inspect before we touch. Media & web: we study your brand, audience and goals first.'],
-['CHAPTER 03','Quote before work.','Clear price, clear scope, agreed before anything starts. No surprises later.'],
-['CHAPTER 04','Work done safe.','Wiring done right, content that travels, websites that load fast — craft in all three worlds.'],
-['CHAPTER 05','Test & handover.','We test, you check, we hand over — and stay one message away after.']];
-const chips=document.getElementById('chips'),rail=document.getElementById('rail');
-steps.forEach((s,i)=>{const c=document.createElement('div');c.className='chip';c.textContent='0'+(i+1);
-const ang=(-52+i*26)*Math.PI/180,R=Math.min(innerWidth,innerHeight)*.42;
-c.style.left=`calc(6% + ${Math.cos(ang)*R*.55}px)`;c.style.top=`calc(50% + ${Math.sin(ang)*R}px - 32px)`;
-chips.appendChild(c);const r=document.createElement('i');r.textContent='0'+(i+1);rail.appendChild(r);});
-let cur=-1;
-function setStep(i){if(i===cur)return;cur=i;
-document.querySelectorAll('.chip').forEach((c,j)=>c.classList.toggle('on',j===i));
-document.querySelectorAll('#rail i').forEach((c,j)=>c.classList.toggle('on',j===i));
-chapLabel.textContent=steps[i][0];chapTitle.textContent=steps[i][1];chapText.textContent=steps[i][2];}
-setStep(0);
-ScrollTrigger.create({trigger:'#spacer',start:'top top',end:'bottom bottom',scrub:.5,onUpdate:s=>prog=s.progress});
-const clamp=gsap.utils.clamp,smooth=t=>t*t*(3-2*t);
-gsap.ticker.add(()=>{
- cx+=(mx-cx)*.085;cy+=(my-cy)*.085;tilt*=.94;
- const t=smooth(clamp(0,1,prog/.16)); /* lil scroll: page passes */
- const cp=clamp(0,1,(prog-.16)/.84); setStep(Math.min(4,Math.floor(cp*5)));
- const px=innerWidth*.16,py=innerHeight*.5;
- const x=cx+(px-cx)*t,y=cy+(py-cy)*t;
- const rot=tilt*(1-t)+(64+52*cp)*t;
- const w=hand.offsetWidth,h=hand.offsetHeight,fx=w*.62,fy=h*.03;
- hand.style.transform=`translate(${x-fx}px,${y-fy}px) rotate(${rot}deg)`;
- gsap.set('#hero',{opacity:1-t,y:-60*t});gsap.set('#chapter',{opacity:t,y:40*(1-t)});
-});
-</script>
-<script src="assets/js/ScrollTrigger.min.js"></script>
-<script src="assets/js/lenis.min.js"></script>
-<script>
-gsap.registerPlugin(ScrollTrigger);
-const lenis=new Lenis({lerp:.09,syncTouch:false});
-lenis.on('scroll',ScrollTrigger.update);
-gsap.ticker.add(t=>lenis.raf(t*1000));gsap.ticker.lagSmoothing(0);
-/* cursor-follow ghost hand, lerped lag + tilt */
-gsap.set('#handUp',{xPercent:-50,yPercent:-50});const hx=gsap.quickTo('#handUp','x',{duration:1.1,ease:'power3'}),hy=gsap.quickTo('#handUp','y',{duration:1.1,ease:'power3'}),
-hr=gsap.quickTo('#handUp','rotation',{duration:1.2,ease:'power3'});
-addEventListener('pointermove',e=>{const dx=(e.clientX/innerWidth-.5),dy=(e.clientY/innerHeight-.5);
-hx(dx*180);hy(dy*120);hr(dx*10);});
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>ABDUL &amp; CO — We power homes, grow brands &amp; build websites</title>
+  <meta name="description" content="Abdul & Co — Electrical, Media & Web craft in Bengaluru. One continuous studio for homes, brands and websites.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #F5F3EE;
+      --ink: #111111;
+      --muted: #4A5550;
+      --accent-blue: #2563EB;
+      --accent-coral: #FF4D2E;
+      --accent-violet: #9B7BFF;
+      --proof-slate: #33475E;
+    }
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    html { scroll-behavior: auto; }
+    body {
+      background: var(--bg);
+      color: var(--ink);
+      font-family: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+    }
+    .serif { font-family: "Fraunces", Georgia, serif; }
 
-/* chapters */
-const steps=[
-['CHAPTER 01','It starts with a message.','Tell us on WhatsApp — a home to power, a brand to grow, or a website to build. One message, no forms, no waiting rooms.'],
-['CHAPTER 02','We visit & check.','Electrical: we inspect before we touch. Media & web: we study your brand, audience and goals first.'],
-['CHAPTER 03','Quote before work.','Clear price, clear scope, agreed before anything starts. No surprises later.'],
-['CHAPTER 04','Work done safe.','Wiring done right, content that travels, websites that load fast — craft in all three worlds.'],
-['CHAPTER 05','Test & handover.','We test, you check, we hand over — and stay one message away after.']];
-const chips=document.getElementById('chips'),rail=document.getElementById('rail');
-steps.forEach((s,i)=>{const c=document.createElement('div');c.className='chip';c.textContent='0'+(i+1);
-const ang=(-52+i*26)*Math.PI/180,R=Math.min(innerWidth,innerHeight)*.42;
-c.style.left=`calc(6% + ${Math.cos(ang)*R*.55}px)`;c.style.top=`calc(50% + ${Math.sin(ang)*R}px - 32px)`;
-chips.appendChild(c);const r=document.createElement('i');r.textContent='0'+(i+1);rail.appendChild(r);});
-let cur=-1;
-function setStep(i){if(i===cur)return;cur=i;
-document.querySelectorAll('.chip').forEach((c,j)=>c.classList.toggle('on',j===i));
-document.querySelectorAll('#rail i').forEach((c,j)=>c.classList.toggle('on',j===i));
-gsap.fromTo('#chapBox',{opacity:0,y:24},{opacity:1,y:0,duration:.5,ease:'power2.out'});
-chapLabel.textContent=steps[i][0];chapTitle.textContent=steps[i][1];chapText.textContent=steps[i][2];}
-setStep(0);
-/* scroll: upright hand -> horizontal clock hand, rotation scrub */
-const tl=gsap.timeline({scrollTrigger:{trigger:'#chapter',start:'top bottom',end:'bottom top',scrub:.6,
-onUpdate:s=>{const p=gsap.utils.clamp(0,1,(s.progress-.18)/.64);setStep(Math.min(4,Math.floor(p*5)));}}});
-tl.to('#handUp',{opacity:0,rotation:24,scale:.92,ease:'none'},0)
-  .fromTo('#handPoint',{opacity:0,rotation:-38,xPercent:-6},{opacity:1,rotation:-26,xPercent:0,ease:'none'},0)
-  .to('#handPoint',{rotation:26,ease:'none'},.25);
-</script></body></html>
+    /* Continuous background stage + blurred greenish hand */
+    #stage {
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+      overflow: hidden;
+      background:
+        radial-gradient(62% 54% at 50% 40%, #FFFFFF 0%, #F5F3EE 66%, #ECEFEA 100%);
+      pointer-events: none;
+    }
+    .ambient {
+      position: absolute;
+      border-radius: 50%;
+      pointer-events: none;
+      will-change: transform;
+    }
+    .ambient.a1 {
+      width: 66vw;
+      height: 66vw;
+      left: -14vw;
+      top: -18vw;
+      background: radial-gradient(circle, rgba(132, 186, 152, 0.14) 0%, rgba(132, 186, 152, 0) 68%);
+    }
+    .ambient.a2 {
+      width: 58vw;
+      height: 58vw;
+      right: -12vw;
+      bottom: -16vw;
+      background: radial-gradient(circle, rgba(110, 168, 134, 0.12) 0%, rgba(110, 168, 134, 0) 68%);
+    }
+
+    #handUp {
+      position: absolute;
+      width: min(33vw, 430px);
+      height: auto;
+      left: 0;
+      top: 0;
+      opacity: 0.92;
+      will-change: transform;
+      transform-origin: 62% 3%;
+      filter: blur(6px) url(#greenGhost) drop-shadow(0 26px 52px rgba(22, 92, 56, 0.28));
+      user-select: none;
+      -webkit-user-drag: none;
+    }
+
+    /* Frosted glass veil over the hand, strictly behind UI/text */
+    #blur {
+      position: fixed;
+      inset: 0;
+      z-index: 1;
+      backdrop-filter: blur(10px) saturate(1.08);
+      -webkit-backdrop-filter: blur(10px) saturate(1.08);
+      background: rgba(245, 243, 238, 0.10);
+      pointer-events: none;
+    }
+
+    /* Fixed symmetrical black notched nav */
+    header {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 10;
+      height: 74px;
+      pointer-events: none;
+    }
+    nav { position: relative; width: 100%; height: 100%; }
+    nav .half {
+      position: absolute;
+      top: 0;
+      height: 74px;
+      width: calc(50% - 190px);
+      background: #0a0a0a;
+      pointer-events: auto;
+      display: flex;
+      align-items: center;
+      gap: 26px;
+      padding: 0 34px;
+      color: #fff;
+      font-size: 15px;
+      font-weight: 500;
+    }
+    nav .l { left: 0; border-radius: 0 0 28px 0; }
+    nav .r { right: 0; border-radius: 0 0 0 28px; justify-content: flex-end; }
+    nav a {
+      color: #fff;
+      text-decoration: none;
+      transition: opacity 0.2s ease;
+    }
+    nav a:hover { opacity: 0.72; }
+    nav a:focus-visible, button:focus-visible {
+      outline: 2px solid var(--accent-blue);
+      outline-offset: 3px;
+    }
+    nav .dot { opacity: 0.5; user-select: none; }
+    #brand {
+      position: absolute;
+      left: 50%;
+      top: 16px;
+      transform: translateX(-50%);
+      font-size: 34px;
+      letter-spacing: 0.02em;
+      pointer-events: auto;
+      white-space: nowrap;
+      color: var(--ink);
+      text-decoration: none;
+    }
+    .pill {
+      background: var(--accent-violet);
+      color: #fff;
+      border-radius: 999px;
+      padding: 11px 22px;
+      font-weight: 600;
+      white-space: nowrap;
+      transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1), background-color 0.2s ease;
+    }
+    .pill:hover { opacity: 1; transform: translateY(-1px); background: #8A66FF; }
+
+    /* Pinned viewport + 250vh scroll track */
+    main {
+      position: fixed;
+      inset: 0;
+      z-index: 2;
+      pointer-events: none;
+    }
+    #spacer { height: 250vh; }
+    section {
+      position: absolute;
+      inset: 0;
+      padding: 110px 5vw 70px;
+    }
+
+    /* Hero */
+    #hero { pointer-events: auto; }
+    .words {
+      position: absolute;
+      left: 5vw;
+      top: 41%;
+      font-weight: 800;
+      font-size: clamp(24px, 2.5vw, 36px);
+      line-height: 1.52;
+    }
+    .words .w-item { will-change: transform, opacity; }
+    .words .e { color: var(--accent-blue); margin-left: 34px; }
+    .words .w { margin-left: 12px; }
+
+    h1 {
+      position: absolute;
+      left: 50%;
+      top: 49%;
+      transform: translate(-38%, -52%);
+      width: min(920px, 72vw);
+      text-align: center;
+      font-weight: 500;
+      font-size: clamp(44px, 7vw, 104px);
+      line-height: 1.08;
+      letter-spacing: -0.015em;
+    }
+    h1 .hero-line {
+      display: block;
+      will-change: transform, opacity;
+      transform-origin: center center;
+    }
+
+    #scrollCue {
+      position: absolute;
+      left: 50%;
+      bottom: 34px;
+      transform: translateX(-50%);
+      background: #111;
+      color: #fff;
+      border: 0;
+      border-radius: 999px;
+      padding: 9px 20px;
+      font-family: inherit;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      cursor: pointer;
+      will-change: transform, opacity;
+      transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1), background-color 0.2s ease;
+    }
+    #scrollCue:hover { background: #262626; transform: translateX(-50%) translateY(-2px); }
+
+    .proof {
+      position: absolute;
+      bottom: 36px;
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--proof-slate);
+      will-change: transform, opacity;
+    }
+    .pl { left: 5vw; }
+    .pr { right: 5vw; }
+
+    /* Chapter stage (in-place NiceCrate transition) */
+    #chapter {
+      height: 100svh;
+      pointer-events: none;
+    }
+    #chapter.active { pointer-events: auto; }
+
+    #chips {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+    }
+    .chip {
+      position: absolute;
+      width: 62px;
+      height: 62px;
+      margin-left: -31px;
+      margin-top: -31px;
+      background: transparent;
+      border: 0;
+      padding: 0;
+      cursor: pointer;
+      pointer-events: auto;
+      z-index: 3;
+      will-change: transform, opacity;
+    }
+    .chip-face {
+      width: 100%;
+      height: 100%;
+      border-radius: 16px;
+      background: rgba(255, 255, 255, 0.88);
+      border: 1px solid rgba(17, 17, 17, 0.10);
+      box-shadow: 0 10px 26px rgba(17, 17, 17, 0.06);
+      display: grid;
+      place-items: center;
+      font-family: inherit;
+      font-weight: 800;
+      font-size: 19px;
+      color: #8A8E8B;
+      transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1), background-color 0.28s ease, color 0.28s ease, border-color 0.28s ease, box-shadow 0.28s ease;
+    }
+    .chip:hover .chip-face {
+      border-color: rgba(17, 17, 17, 0.25);
+      color: var(--ink);
+    }
+    .chip.on .chip-face {
+      background: var(--accent-coral);
+      color: #fff;
+      border-color: var(--accent-coral);
+      transform: scale(1.14) rotate(-4deg);
+      box-shadow: 0 14px 30px rgba(255, 77, 46, 0.28);
+    }
+
+    #chapBox {
+      position: absolute;
+      right: 6vw;
+      top: 50%;
+      transform: translateY(-54%);
+      width: min(560px, 43vw);
+      display: grid;
+      align-items: center;
+    }
+    .chap-slide {
+      grid-area: 1 / 1;
+      pointer-events: none;
+    }
+    .chap-slide.is-current { pointer-events: auto; }
+    .chap-head {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      will-change: transform, opacity;
+    }
+    .chap-badge {
+      display: inline-block;
+      background: #111;
+      color: #fff;
+      padding: 5px 11px;
+      border-radius: 6px;
+      font-size: 11px;
+      letter-spacing: 0.14em;
+      font-weight: 700;
+    }
+    .chap-kicker {
+      letter-spacing: 0.14em;
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--muted);
+    }
+    .chap-slide h2 {
+      font-size: clamp(38px, 4.6vw, 72px);
+      font-weight: 500;
+      line-height: 1.05;
+      letter-spacing: -0.015em;
+      margin: 18px 0 16px;
+      will-change: transform, opacity;
+    }
+    .chap-slide p {
+      font-size: 18px;
+      line-height: 1.62;
+      color: #3E4340;
+      max-width: 470px;
+      will-change: transform, opacity;
+    }
+
+    #rail {
+      position: absolute;
+      bottom: 42px;
+      right: 6vw;
+      display: flex;
+      gap: 10px;
+      align-items: center;
+      font-size: 12px;
+      font-weight: 700;
+      will-change: transform, opacity;
+    }
+    #rail button {
+      width: 36px;
+      height: 36px;
+      border: 1px solid rgba(17, 17, 17, 0.14);
+      border-radius: 9px;
+      display: grid;
+      place-items: center;
+      font-family: inherit;
+      font-size: 12px;
+      font-weight: 700;
+      color: #7D827F;
+      background: rgba(255, 255, 255, 0.68);
+      cursor: pointer;
+      transition: background-color 0.25s ease, color 0.25s ease, border-color 0.25s ease, transform 0.25s ease;
+    }
+    #rail button.done {
+      background: #111;
+      color: #fff;
+      border-color: #111;
+    }
+    #rail button.on {
+      background: var(--accent-coral);
+      color: #fff;
+      border-color: var(--accent-coral);
+      transform: translateY(-2px);
+    }
+    #railNext {
+      margin-left: 10px;
+      letter-spacing: 0.12em;
+      color: var(--muted);
+      font-size: 11px;
+      white-space: nowrap;
+    }
+
+    /* Mobile 390px recomposition */
+    @media (max-width: 700px) {
+      header { height: 66px; }
+      nav .half {
+        height: 66px;
+        width: calc(50% - 76px);
+        padding: 0 14px;
+        gap: 10px;
+        font-size: 13px;
+      }
+      nav .l { border-radius: 0 0 22px 0; }
+      nav .r { border-radius: 0 0 0 22px; }
+      nav .hide { display: none; }
+      #brand { font-size: 19px; top: 21px; }
+      .pill { padding: 9px 15px; font-size: 13px; }
+
+      #handUp { width: min(68vw, 270px); }
+
+      h1 {
+        top: 40%;
+        left: 50%;
+        transform: translate(-50%, -50%);
+        width: 90vw;
+        font-size: clamp(34px, 10.2vw, 48px);
+      }
+      .words {
+        top: auto;
+        bottom: 116px;
+        left: 6vw;
+        font-size: 21px;
+      }
+      #scrollCue { bottom: 68px; padding: 8px 16px; }
+      .proof { bottom: 22px; font-size: 12px; }
+      .pl { left: 6vw; }
+      .pr { right: 6vw; }
+
+      .chip {
+        width: 44px;
+        height: 44px;
+        margin-left: -22px;
+        margin-top: -22px;
+      }
+      .chip-face {
+        border-radius: 12px;
+        font-size: 14px;
+      }
+      #chapBox {
+        left: 6vw;
+        right: 6vw;
+        top: auto;
+        bottom: 102px;
+        transform: none;
+        width: auto;
+      }
+      .chap-slide h2 {
+        font-size: clamp(28px, 8.2vw, 40px);
+        margin: 12px 0 10px;
+      }
+      .chap-slide p {
+        font-size: 15px;
+        line-height: 1.55;
+      }
+      #rail {
+        left: 6vw;
+        right: 6vw;
+        bottom: 28px;
+        gap: 7px;
+      }
+      #rail button { width: 31px; height: 31px; font-size: 11px; border-radius: 8px; }
+      #railNext { margin-left: auto; font-size: 10px; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      #handUp { transition: none; }
+    }
+  </style>
+</head>
+<body>
+  <!-- SVG color matrix for translucent botanical-green ghost hand -->
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <defs>
+      <filter id="greenGhost" color-interpolation-filters="sRGB">
+        <feColorMatrix type="matrix" values="
+          0.16 0.38 0.06 0 -0.11
+          0.22 0.70 0.14 0 -0.02
+          0.14 0.42 0.14 0 -0.06
+          0    0    0    0.98 0"/>
+      </filter>
+    </defs>
+  </svg>
+
+  <div id="stage" aria-hidden="true">
+    <div class="ambient a1"></div>
+    <div class="ambient a2"></div>
+    <img id="handUp" src="assets/hand-up.webp" alt="">
+  </div>
+  <div id="blur" aria-hidden="true"></div>
+
+  <header>
+    <nav aria-label="Primary">
+      <div class="half l">
+        <a href="#hero" data-jump="0">About</a>
+        <span class="dot hide" aria-hidden="true">·</span>
+        <a class="hide" href="#chapter" data-jump="0.24">Services</a>
+        <span class="dot hide" aria-hidden="true">·</span>
+        <a class="hide" href="#chapter" data-jump="0.82">Work</a>
+      </div>
+      <a id="brand" class="serif" href="#hero" data-jump="0">ABDUL &amp; CO</a>
+      <div class="half r">
+        <a class="hide" href="#chapter" data-jump="0.44">Journal</a>
+        <span class="dot hide" aria-hidden="true">·</span>
+        <a class="hide" href="#chapter" data-jump="1">Contact</a>
+        <a class="pill" href="#chapter" data-jump="0.22">Let's talk</a>
+      </div>
+    </nav>
+  </header>
+
+  <main>
+    <section id="hero" aria-label="Introduction">
+      <div class="words">
+        <div class="w-item">Media</div>
+        <div class="w-item e">Electrical</div>
+        <div class="w-item w">Web</div>
+      </div>
+      <h1 class="serif">
+        <span class="hero-line">We power homes,</span>
+        <span class="hero-line">grow brands</span>
+        <span class="hero-line">&amp; build websites.</span>
+      </h1>
+      <button id="scrollCue" type="button" aria-label="Scroll to how we work">SCROLL</button>
+      <div class="proof pl">5.1L+ Facebook followers</div>
+      <div class="proof pr">476+ posts · Bengaluru</div>
+    </section>
+
+    <section id="chapter" aria-label="How we work" aria-hidden="true">
+      <div id="chips"></div>
+      <div id="chapBox"></div>
+      <div id="rail"></div>
+    </section>
+  </main>
+
+  <div id="spacer" aria-hidden="true"></div>
+
+  <script src="assets/js/gsap.min.js"></script>
+  <script src="assets/js/ScrollTrigger.min.js"></script>
+  <script src="assets/js/lenis.min.js"></script>
+  <script>
+    gsap.registerPlugin(ScrollTrigger);
+
+    const steps = [
+      ['CHAPTER 01', 'It starts with a message.', 'Tell us on WhatsApp — a home to power, a brand to grow, or a website to build. One message, no forms, no waiting rooms.'],
+      ['CHAPTER 02', 'We visit & check.', 'Electrical: we inspect before we touch. Media & web: we study your brand, audience and goals first.'],
+      ['CHAPTER 03', 'Quote before work.', 'Clear price, clear scope, agreed before anything starts. No surprises later.'],
+      ['CHAPTER 04', 'Work done safe.', 'Wiring done right, content that travels, websites that load fast — craft in all three worlds.'],
+      ['CHAPTER 05', 'Test & handover.', 'We test, you check, we hand over — and stay one message away after.']
+    ];
+
+    const chipsEl = document.getElementById('chips');
+    const chapBoxEl = document.getElementById('chapBox');
+    const railEl = document.getElementById('rail');
+    const heroEl = document.getElementById('hero');
+    const chapterEl = document.getElementById('chapter');
+    const handEl = document.getElementById('handUp');
+    const ambient1 = document.querySelector('.ambient.a1');
+    const ambient2 = document.querySelector('.ambient.a2');
+
+    // Build chapter slides, arc chips, and progress rail
+    const slides = [];
+    const chipEls = [];
+    const railBtns = [];
+
+    // Scroll target progress for each chapter (evenly spaced across Phase 2: 0.22 -> 0.98)
+    const chapterScrollStops = [0.22, 0.41, 0.60, 0.79, 0.98];
+
+    function scrollToProgress(p) {
+      const maxScroll = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
+      lenis.scrollTo(p * maxScroll, { duration: 1.15 });
+    }
+
+    steps.forEach((s, i) => {
+      const chip = document.createElement('button');
+      chip.type = 'button';
+      chip.className = 'chip';
+      chip.innerHTML = `<span class="chip-face">0${i + 1}</span>`;
+      chip.setAttribute('aria-label', `${s[0]}: ${s[1]}`);
+      chip.addEventListener('click', () => scrollToProgress(chapterScrollStops[i]));
+      chipsEl.appendChild(chip);
+      chipEls.push(chip);
+
+      const slide = document.createElement('article');
+      slide.className = 'chap-slide';
+      slide.innerHTML = `
+        <div class="chap-head">
+          <span class="chap-badge">${s[0]}</span>
+          <span class="chap-kicker">HOW WE WORK</span>
+        </div>
+        <h2 class="serif">${s[1]}</h2>
+        <p>${s[2]}</p>
+      `;
+      chapBoxEl.appendChild(slide);
+      slides.push({
+        root: slide,
+        head: slide.querySelector('.chap-head'),
+        title: slide.querySelector('h2'),
+        text: slide.querySelector('p')
+      });
+
+      const rBtn = document.createElement('button');
+      rBtn.type = 'button';
+      rBtn.textContent = '0' + (i + 1);
+      rBtn.setAttribute('aria-label', `Jump to ${s[0]}`);
+      rBtn.addEventListener('click', () => scrollToProgress(chapterScrollStops[i]));
+      railEl.appendChild(rBtn);
+      railBtns.push(rBtn);
+    });
+
+    const railNext = document.createElement('span');
+    railNext.id = 'railNext';
+    railNext.textContent = 'UP NEXT \u2192 VISIT';
+    railEl.appendChild(railNext);
+
+    const nextLabels = ['UP NEXT \u2192 VISIT', 'UP NEXT \u2192 QUOTE', 'UP NEXT \u2192 CRAFT', 'UP NEXT \u2192 HANDOVER', 'READY TO START'];
+
+    // Geometry helper for hand pivot + arc chips
+    function getGeometry() {
+      const vw = window.innerWidth;
+      const vh = window.innerHeight;
+      const mobile = vw <= 700;
+
+      // Hand pivot (base of index/palm) anchored left-center so forearm exits left softly
+      const handW = handEl.offsetWidth || (mobile ? Math.min(vw * 0.68, 270) : Math.min(vw * 0.33, 430));
+      const handH = handEl.offsetHeight || handW * 2.145;
+      const wristToTip = handH * 0.62;
+
+      const pivotX = mobile ? -vw * 0.04 : vw * 0.035;
+      const pivotY = mobile ? vh * 0.27 : vh * 0.50;
+      const tipRadius = mobile ? Math.min(vw * 0.44, 165) : Math.min(vw * 0.23, 330);
+      const chipRadius = mobile ? tipRadius + 56 : tipRadius + Math.min(vw * 0.08, 108);
+
+      return { vw, vh, mobile, handW, handH, wristToTip, pivotX, pivotY, tipRadius, chipRadius };
+    }
+
+    function positionChips() {
+      const g = getGeometry();
+      chipEls.forEach((chip, i) => {
+        // Chips sit at exact hand angles 64deg -> 116deg (relative to horizontal: -26deg -> +26deg)
+        const angleDeg = -26 + i * 13;
+        const rad = angleDeg * Math.PI / 180;
+        const cx = g.pivotX + Math.cos(rad) * g.chipRadius;
+        const cy = g.pivotY + Math.sin(rad) * g.chipRadius;
+        chip.style.left = cx + 'px';
+        chip.style.top = cy + 'px';
+        chip._baseRot = angleDeg * 0.35;
+      });
+    }
+    positionChips();
+    window.addEventListener('resize', positionChips);
+
+    // Lenis smooth scroll + GSAP ScrollTrigger sync
+    const lenis = new Lenis({ lerp: 0.085, syncTouch: false });
+    lenis.on('scroll', ScrollTrigger.update);
+
+    // Nav & scroll cue links
+    document.querySelectorAll('[data-jump]').forEach(el => {
+      el.addEventListener('click', e => {
+        e.preventDefault();
+        scrollToProgress(parseFloat(el.dataset.jump));
+      });
+    });
+    document.getElementById('scrollCue').addEventListener('click', () => scrollToProgress(0.22));
+
+    // Hero & Chapter NiceCrate Scrubbed Timeline (0 -> 1 over 250vh)
+    const wordItems = gsap.utils.toArray('.words .w-item');
+    const heroLines = gsap.utils.toArray('h1 .hero-line');
+    const proofItems = gsap.utils.toArray('.proof');
+    const scrollCueEl = document.getElementById('scrollCue');
+
+    // Initial states
+    gsap.set(slides.map(s => [s.head, s.title, s.text]).flat(), { opacity: 0, y: 40, scale: 0.8 });
+    gsap.set(chipEls, { opacity: 0, y: 120, scale: 0.8 });
+    gsap.set(railEl, { opacity: 0, y: 36, scale: 0.85 });
+
+    const tl = gsap.timeline({ paused: true });
+
+    // PHASE 1 (0.00 -> 0.22): Hero recedes toward center staggered -> Chips & Chapter 01 rise into place
+    tl.to(heroLines, {
+      opacity: 0,
+      scale: 0.85,
+      y: -40,
+      duration: 0.095,
+      stagger: 0.018,
+      ease: 'power2.in'
+    }, 0.00);
+
+    tl.to(wordItems, {
+      opacity: 0,
+      scale: 0.85,
+      y: -34,
+      x: 18,
+      duration: 0.085,
+      stagger: 0.016,
+      ease: 'power2.in'
+    }, 0.005);
+
+    tl.to(scrollCueEl, {
+      opacity: 0,
+      scale: 0.82,
+      y: -24,
+      duration: 0.07,
+      ease: 'power2.in'
+    }, 0.00);
+
+    tl.to(proofItems, {
+      opacity: 0,
+      scale: 0.85,
+      y: -28,
+      duration: 0.08,
+      stagger: 0.015,
+      ease: 'power2.in'
+    }, 0.01);
+
+    // Simultaneously: chips ride up from below along arc & settle
+    chipEls.forEach((chip, i) => {
+      tl.fromTo(chip,
+        { opacity: 0, y: 120, scale: 0.8, rotation: (chip._baseRot || 0) + 18 },
+        { opacity: 1, y: 0, scale: 1, rotation: chip._baseRot || 0, duration: 0.10, ease: 'power3.out' },
+        0.075 + i * 0.014
+      );
+    });
+
+    // Chapter 01 elements appear in place right as hero clears (scale .8 -> 1, y 40 -> 0, opacity 0 -> 1)
+    tl.fromTo([slides[0].head, slides[0].title, slides[0].text],
+      { opacity: 0, y: 40, scale: 0.8 },
+      { opacity: 1, y: 0, scale: 1, duration: 0.09, stagger: 0.018, ease: 'power3.out' },
+      0.125
+    );
+
+    tl.fromTo(railEl,
+      { opacity: 0, y: 36, scale: 0.85 },
+      { opacity: 1, y: 0, scale: 1, duration: 0.085, ease: 'power3.out' },
+      0.135
+    );
+
+    // PHASE 2 (0.20 -> 1.00): Scrubbed chapter transitions (01 -> 02 -> 03 -> 04 -> 05)
+    // Midpoints between chapter stops [0.22, 0.41, 0.60, 0.79, 0.98]:
+    const swapPoints = [0.30, 0.50, 0.69, 0.88];
+    swapPoints.forEach((at, idx) => {
+      const outSlide = slides[idx];
+      const inSlide = slides[idx + 1];
+      tl.to([outSlide.head, outSlide.title, outSlide.text], {
+        opacity: 0,
+        y: -36,
+        scale: 0.85,
+        duration: 0.07,
+        stagger: 0.012,
+        ease: 'power2.in'
+      }, at - 0.04);
+
+      tl.fromTo([inSlide.head, inSlide.title, inSlide.text],
+        { opacity: 0, y: 40, scale: 0.8 },
+        { opacity: 1, y: 0, scale: 1, duration: 0.08, stagger: 0.015, ease: 'power3.out' },
+        at + 0.01
+      );
+    });
+
+    // Hold timeline end cleanly at 1.0
+    tl.to({}, { duration: 0.02 }, 0.98);
+
+    let scrollProgress = 0;
+    const st = ScrollTrigger.create({
+      trigger: '#spacer',
+      start: 'top top',
+      end: 'bottom bottom',
+      scrub: 0.6,
+      onUpdate: self => {
+        scrollProgress = self.progress;
+        tl.progress(scrollProgress);
+      }
+    });
+
+    // Active chip & rail state synced to hand angle
+    let activeChapter = -1;
+    function setActiveChapter(idx) {
+      if (idx === activeChapter) return;
+      activeChapter = idx;
+      chipEls.forEach((c, j) => c.classList.toggle('on', j === idx));
+      railBtns.forEach((b, j) => {
+        b.classList.toggle('on', j === idx);
+        b.classList.toggle('done', j < idx);
+      });
+      slides.forEach((s, j) => s.root.classList.toggle('is-current', j === idx));
+      railNext.textContent = nextLabels[idx] || '';
+    }
+    setActiveChapter(0);
+
+    window.addEventListener('load', () => {
+      positionChips();
+      ScrollTrigger.refresh();
+    });
+
+    // Heavy pointer physics: lerp 0.045 + inertial velocity tilt, fingertip locked at cursor
+    const clamp = gsap.utils.clamp;
+    const smoothstep = t => t * t * (3 - 2 * t);
+
+    let mx = window.innerWidth * (window.innerWidth <= 700 ? 0.54 : 0.56);
+    let my = window.innerHeight * (window.innerWidth <= 700 ? 0.22 : 0.18);
+    let cx = mx;
+    let cy = my;
+    let vx = 0;
+    let tilt = 0;
+    let lastMoveX = mx;
+
+    window.addEventListener('pointermove', e => {
+      vx = clamp(-40, 40, e.clientX - lastMoveX);
+      lastMoveX = e.clientX;
+      mx = e.clientX;
+      my = e.clientY;
+    }, { passive: true });
+
+    gsap.ticker.lagSmoothing(0);
+    gsap.ticker.add((time, deltaTime) => {
+      lenis.raf(time * 1000);
+
+      // Frame-rate normalized heavy lerp (0.045 at 60fps)
+      const dtRatio = clamp(0.2, 3, (deltaTime || 16.667) / 16.667);
+      const alpha = 1 - Math.pow(1 - 0.045, dtRatio);
+      const alphaTilt = 1 - Math.pow(1 - 0.055, dtRatio);
+
+      cx += (mx - cx) * alpha;
+      cy += (my - cy) * alpha;
+      vx *= Math.pow(0.88, dtRatio);
+
+      const targetTilt = clamp(-16, 16, (mx - cx) * 0.042 + vx * 0.15);
+      tilt += (targetTilt - tilt) * alphaTilt;
+
+      // Phase 1: 0 -> 0.20 | Phase 2: 0.20 -> 1.00
+      const t = smoothstep(clamp(0, 1, scrollProgress / 0.20));
+      const cp = clamp(0, 1, (scrollProgress - 0.20) / 0.80);
+
+      // Hand rotation: cursor tilt -> 64deg (Phase 1), then 64deg -> 116deg (Phase 2)
+      const scrollRot = 64 + 52 * cp;
+      const rot = tilt * (1 - t) + scrollRot * t;
+
+      // Fingertip destination along the left-center clock-hand arc
+      const g = getGeometry();
+      const handAngleRad = (scrollRot - 90) * Math.PI / 180;
+      const arcTipX = g.pivotX + Math.cos(handAngleRad) * g.tipRadius;
+      const arcTipY = g.pivotY + Math.sin(handAngleRad) * g.tipRadius;
+
+      const tipX = cx + (arcTipX - cx) * t;
+      const tipY = cy + (arcTipY - cy) * t;
+
+      // Keep transform-origin at exact fingertip (62%w, 3%h)
+      const w = handEl.offsetWidth || g.handW;
+      const h = handEl.offsetHeight || g.handH;
+      const fx = w * 0.62;
+      const fy = h * 0.03;
+
+      handEl.style.transform = `translate3d(${(tipX - fx).toFixed(2)}px, ${(tipY - fy).toFixed(2)}px, 0) rotate(${rot.toFixed(3)}deg)`;
+
+      // Subtle continuous ambient cloud drift synced with hand & scroll
+      const driftX = (cx / g.vw - 0.5) * -28;
+      const driftY = (cy / g.vh - 0.5) * -20 - scrollProgress * 60;
+      ambient1.style.transform = `translate3d(${driftX.toFixed(1)}px, ${driftY.toFixed(1)}px, 0)`;
+      ambient2.style.transform = `translate3d(${(-driftX * 0.8).toFixed(1)}px, ${(scrollProgress * 50).toFixed(1)}px, 0)`;
+
+      // Active chapter synced with hand sweep 64->116deg
+      const chapterEntered = scrollProgress >= 0.11;
+      const idx = clamp(0, 4, Math.round(cp * 4));
+      if (chapterEntered !== (heroEl.style.pointerEvents === 'none')) {
+        chapterEl.classList.toggle('active', chapterEntered);
+        chapterEl.setAttribute('aria-hidden', chapterEntered ? 'false' : 'true');
+        heroEl.style.pointerEvents = chapterEntered ? 'none' : 'auto';
+      }
+      setActiveChapter(idx);
+    });
+  </script>
+</body>
+</html>
