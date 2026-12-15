@@ -1,0 +1,423 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Abdul &amp; Co — Independent Creative House</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'tube-blue': '#7FB5FF',
+        'tube-green': '#8EE5B8',
+        'tube-peach': '#FFB396',
+        'glass-tint': '#E8F1FF',
+        'glass-highlight': '#FFFFFF',
+        'light-primary': '#0044AF',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#1D5CD6',
+        'light-on-primary-container': '#D9E1FF',
+        'light-secondary': '#4C5D8D',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#B7C8FE',
+        'light-on-secondary-container': '#425382',
+        'light-tertiary': '#873000',
+        'light-on-tertiary': '#FFFFFF',
+        'light-tertiary-container': '#AF4000',
+        'light-on-tertiary-container': '#FFDACC',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD6',
+        'light-on-error-container': '#93000A',
+        'light-background': '#FAF8FF',
+        'light-on-background': '#191B23',
+        'light-surface': '#FAF8FF',
+        'light-surface-dim': '#D9D9E4',
+        'light-surface-bright': '#FAF8FF',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#F3F3FD',
+        'light-surface-container': '#EDEDF8',
+        'light-surface-container-high': '#E7E7F2',
+        'light-surface-container-highest': '#E1E2EC',
+        'light-on-surface': '#191B23',
+        'light-surface-variant': '#DFE2F3',
+        'light-on-surface-variant': '#434654',
+        'light-outline': '#737685',
+        'light-outline-variant': '#C3C6D6',
+        'light-inverse-surface': '#2E3038',
+        'light-inverse-on-surface': '#F0F0FB',
+        'light-inverse-primary': '#B2C5FF',
+        'light-shadow': '#000000',
+        'light-scrim': '#000000',
+        'dark-primary': '#B2C5FF',
+        'dark-on-primary': '#002B74',
+        'dark-primary-container': '#1D5CD6',
+        'dark-on-primary-container': '#D9E1FF',
+        'dark-secondary': '#B4C5FC',
+        'dark-on-secondary': '#1C2E5B',
+        'dark-secondary-container': '#364776',
+        'dark-on-secondary-container': '#A6B7ED',
+        'dark-tertiary': '#FFB598',
+        'dark-on-tertiary': '#591D00',
+        'dark-tertiary-container': '#AF4000',
+        'dark-on-tertiary-container': '#FFDACC',
+        'dark-error': '#FFB4AB',
+        'dark-on-error': '#690005',
+        'dark-error-container': '#93000A',
+        'dark-on-error-container': '#FFDAD6',
+        'dark-background': '#11131A',
+        'dark-on-background': '#E1E2EC',
+        'dark-surface': '#11131A',
+        'dark-surface-dim': '#11131A',
+        'dark-surface-bright': '#373941',
+        'dark-surface-container-lowest': '#0C0E15',
+        'dark-surface-container-low': '#191B23',
+        'dark-surface-container': '#1D1F27',
+        'dark-surface-container-high': '#282A31',
+        'dark-surface-container-highest': '#32343C',
+        'dark-on-surface': '#E1E2EC',
+        'dark-surface-variant': '#434654',
+        'dark-on-surface-variant': '#C3C6D6',
+        'dark-outline': '#8D90A0',
+        'dark-outline-variant': '#434654',
+        'dark-inverse-surface': '#E1E2EC',
+        'dark-inverse-on-surface': '#2E3038',
+        'dark-inverse-primary': '#1056D0',
+        'dark-shadow': '#000000',
+        'dark-scrim': '#000000',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '12px',
+        'md': '16px',
+        'lg': '24px',
+        'xl': '32px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '48px',
+        'page-margin': '48px',
+      },
+      fontFamily: {
+        'display': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'headline': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'title': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'body': ['"Rubik"', 'sans-serif'],
+        'label': ['"Plus Jakarta Sans"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['120px', { lineHeight: '120px', letterSpacing: '-2px', fontWeight: '800' }],
+        'display-lg-mobile': ['32px', { lineHeight: '36px', letterSpacing: '-0.5px', fontWeight: '800' }],
+        'headline-lg': ['36px', { lineHeight: '42px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'headline-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-sm': ['22px', { lineHeight: '28px', letterSpacing: '-0.2px', fontWeight: '700' }],
+        'title-md': ['18px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['18px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['15px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['15px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'label-md': ['13px', { lineHeight: '18px', letterSpacing: '2.5px', fontWeight: '500' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.4px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '160ms',
+        'tube-drift': '14000ms',
+        'bubble-float': '8000ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'tube-drift': '0ms',
+        'bubble-float': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'cubic-bezier(0.2, 0, 0, 1)',
+        'tube-drift': 'ease-in-out',
+        'bubble-float': 'ease-in-out',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800&amp;family=Rubik:wght@400;500&amp;family=Spline+Sans+Mono:wght@500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+
+    /* Airy light ambient canvas inspired by the frosted blue reference */
+    .hero-ambient-bg {
+      background:
+        radial-gradient(circle at 50% 48%, rgba(255, 255, 255, 0.96) 0%, rgba(238, 244, 255, 0.72) 48%, rgba(226, 236, 255, 0.85) 100%);
+    }
+
+    /* Giant 3D frosted translucent glass typography */
+    .glass-wordmark-back {
+      color: rgba(29, 92, 214, 0.14);
+      -webkit-text-stroke: 2px rgba(255, 255, 255, 0.55);
+      text-shadow:
+        0 18px 36px rgba(16, 86, 208, 0.22),
+        0 6px 14px rgba(0, 68, 175, 0.14);
+      transform: translate3d(0, 6px, 0);
+    }
+
+    .glass-wordmark-front {
+      color: rgba(0, 52, 148, 0.86);
+      -webkit-text-stroke: 1.5px rgba(255, 255, 255, 0.88);
+      text-shadow:
+        0 -2px 3px rgba(255, 255, 255, 0.9),
+        0 3px 0 rgba(127, 181, 255, 0.55),
+        0 7px 0 rgba(29, 92, 214, 0.28),
+        0 14px 28px rgba(0, 68, 175, 0.24),
+        0 2px 12px rgba(255, 255, 255, 0.65);
+      filter: drop-shadow(0 10px 22px rgba(29, 92, 214, 0.18));
+    }
+
+    /* Frosted translucent glass spheres and corner blobs */
+    .glass-sphere {
+      background: radial-gradient(
+        circle at 32% 28%,
+        rgba(255, 255, 255, 0.95) 0%,
+        rgba(218, 229, 255, 0.72) 34%,
+        rgba(146, 184, 255, 0.45) 68%,
+        rgba(86, 140, 245, 0.26) 100%
+      );
+      box-shadow:
+        inset -10px -14px 24px rgba(29, 92, 214, 0.22),
+        inset 8px 8px 18px rgba(255, 255, 255, 0.92),
+        0 18px 36px rgba(29, 92, 214, 0.16);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      border: 1px solid rgba(255, 255, 255, 0.72);
+    }
+
+    .glass-blob-fill {
+      fill: url(#glassBlobGrad);
+      filter: drop-shadow(0 20px 40px rgba(29, 92, 214, 0.14));
+    }
+
+    /* Animated chasing & weaving pastel tubes (yourcreative-style kinetic noodles) */
+    @keyframes chaseTubeA {
+      0% { stroke-dashoffset: 0; }
+      100% { stroke-dashoffset: -1800; }
+    }
+    @keyframes chaseTubeB {
+      0% { stroke-dashoffset: -450; }
+      100% { stroke-dashoffset: -2250; }
+    }
+    @keyframes chaseTubeC {
+      0% { stroke-dashoffset: -900; }
+      100% { stroke-dashoffset: -2700; }
+    }
+    @keyframes swaySlow {
+      0%, 100% { transform: translate3d(0, 0, 0); }
+      50% { transform: translate3d(0, -14px, 0); }
+    }
+    @keyframes floatBubble {
+      0%, 100% { transform: translate3d(0, 0, 0); }
+      50% { transform: translate3d(0, -10px, 0); }
+    }
+
+    .tube-chase-a {
+      stroke-dasharray: 980 820;
+      animation: chaseTubeA 16s linear infinite;
+    }
+    .tube-chase-b {
+      stroke-dasharray: 920 880;
+      animation: chaseTubeB 19s linear infinite;
+    }
+    .tube-chase-c {
+      stroke-dasharray: 860 940;
+      animation: chaseTubeC 22s linear infinite;
+    }
+    .tube-sway {
+      animation: swaySlow 9s ease-in-out infinite;
+      transform-box: fill-box;
+      transform-origin: center;
+    }
+    .bubble-float {
+      animation: floatBubble 7s ease-in-out infinite;
+    }
+    .bubble-float-delayed {
+      animation: floatBubble 8.5s ease-in-out 1.5s infinite;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .tube-chase-a,
+      .tube-chase-b,
+      .tube-chase-c,
+      .tube-sway,
+      .bubble-float,
+      .bubble-float-delayed {
+        animation: none;
+      }
+    }
+  </style>
+</head>
+<body class="bg-light-surface text-light-on-surface antialiased selection:bg-light-primary-container selection:text-light-on-primary">
+
+  <div class="relative min-h-[1024px] w-full overflow-hidden hero-ambient-bg flex flex-col justify-between" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- Decorative Frosted Blue Corner Blobs -->
+    <svg class="pointer-events-none absolute -top-10 -right-12 w-80 h-80 z-0 opacity-90" viewBox="0 0 320 320" fill="none" aria-hidden="true">
+      <defs>
+        <radialGradient id="glassBlobGrad" cx="35%" cy="30%" r="70%">
+          <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.92"></stop>
+          <stop offset="48%" stop-color="#C8DCFF" stop-opacity="0.68"></stop>
+          <stop offset="100%" stop-color="#7FB5FF" stop-opacity="0.34"></stop>
+        </radialGradient>
+      </defs>
+      <path class="glass-blob-fill" d="M245,18 C298,42 320,122 294,188 C268,254 198,296 132,272 C66,248 28,174 52,110 C76,46 192,-6 245,18 Z"></path>
+    </svg>
+
+    <svg class="pointer-events-none absolute -bottom-16 -left-16 w-80 h-80 z-0 opacity-90" viewBox="0 0 320 320" fill="none" aria-hidden="true">
+      <path class="glass-blob-fill" d="M72,38 C134,12 224,48 258,112 C292,176 268,266 196,294 C124,322 36,274 16,204 C-4,134 10,64 72,38 Z"></path>
+    </svg>
+
+    <svg class="pointer-events-none absolute -bottom-14 -right-10 w-80 h-80 z-0 opacity-90" viewBox="0 0 320 320" fill="none" aria-hidden="true">
+      <path class="glass-blob-fill" d="M180,26 C248,14 304,84 298,158 C292,232 232,298 156,296 C80,294 24,226 36,154 C48,82 112,38 180,26 Z"></path>
+    </svg>
+
+    <!-- Floating Frosted Glass Spheres / Bubbles -->
+    <div class="pointer-events-none absolute top-24 left-1/4 w-12 h-12 rounded-full glass-sphere bubble-float z-20" aria-hidden="true"></div>
+    <div class="pointer-events-none absolute top-20 right-24 w-16 h-16 rounded-full glass-sphere bubble-float-delayed z-20" aria-hidden="true"></div>
+    <div class="pointer-events-none absolute bottom-20 left-32 w-16 h-16 rounded-full glass-sphere bubble-float-delayed z-20" aria-hidden="true"></div>
+    <div class="pointer-events-none absolute bottom-28 right-36 w-12 h-12 rounded-full glass-sphere bubble-float z-20" aria-hidden="true"></div>
+
+    <!-- Yourcreative-style Animated Chunky Pastel Tubes / Noodles Weaving Behind Hero Typography -->
+    <svg class="pointer-events-none absolute inset-0 w-full h-full z-10" viewBox="0 0 1440 900" preserveAspectRatio="xMidYMid slice" fill="none" aria-hidden="true">
+      <defs>
+        <filter id="tubeShadow" x="-15%" y="-15%" width="130%" height="130%">
+          <feDropShadow dx="0" dy="16" stdDeviation="14" flood-color="#1D5CD6" flood-opacity="0.16"></feDropShadow>
+        </filter>
+        <linearGradient id="tubeBlueGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+          <stop offset="0%" stop-color="#6AA8FF"></stop>
+          <stop offset="50%" stop-color="#8EC0FF"></stop>
+          <stop offset="100%" stop-color="#5B9BFF"></stop>
+        </linearGradient>
+        <linearGradient id="tubeGreenGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+          <stop offset="0%" stop-color="#7EE0AC"></stop>
+          <stop offset="50%" stop-color="#A3F0C7"></stop>
+          <stop offset="100%" stop-color="#6DD59E"></stop>
+        </linearGradient>
+        <linearGradient id="tubePeachGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+          <stop offset="0%" stop-color="#FFA987"></stop>
+          <stop offset="50%" stop-color="#FFC2AA"></stop>
+          <stop offset="100%" stop-color="#FF9A73"></stop>
+        </linearGradient>
+      </defs>
+
+      <g class="tube-sway" filter="url(#tubeShadow)">
+        <!-- Tube 1: Chunky Pastel Peach Noodle -->
+        <path class="tube-chase-c" d="M -120 560 C 120 680, 260 320, 500 410 C 720 490, 820 660, 1040 520 C 1220 405, 1340 280, 1580 390" stroke="url(#tubePeachGrad)" stroke-width="46" stroke-linecap="round" stroke-linejoin="round"></path>
+        <path class="tube-chase-c" d="M -120 552 C 120 672, 260 312, 500 402 C 720 482, 820 652, 1040 512 C 1220 397, 1340 272, 1580 382" stroke="#FFFFFF" stroke-opacity="0.45" stroke-width="12" stroke-linecap="round"></path>
+
+        <!-- Tube 2: Chunky Pastel Mint Green Noodle -->
+        <path class="tube-chase-b" d="M -140 380 C 110 250, 290 590, 540 530 C 770 475, 860 280, 1110 380 C 1290 452, 1380 580, 1590 470" stroke="url(#tubeGreenGrad)" stroke-width="48" stroke-linecap="round" stroke-linejoin="round"></path>
+        <path class="tube-chase-b" d="M -140 372 C 110 242, 290 582, 540 522 C 770 467, 860 272, 1110 372 C 1290 444, 1380 572, 1590 462" stroke="#FFFFFF" stroke-opacity="0.48" stroke-width="12" stroke-linecap="round"></path>
+
+        <!-- Tube 3: Chunky Pastel Blue Noodle -->
+        <path class="tube-chase-a" d="M -100 470 C 140 430, 290 290, 480 460 C 660 620, 820 310, 1020 450 C 1190 570, 1340 390, 1560 440" stroke="url(#tubeBlueGrad)" stroke-width="50" stroke-linecap="round" stroke-linejoin="round"></path>
+        <path class="tube-chase-a" d="M -100 461 C 140 421, 290 281, 480 451 C 660 611, 820 301, 1020 441 C 1190 561, 1340 381, 1560 431" stroke="#FFFFFF" stroke-opacity="0.52" stroke-width="13" stroke-linecap="round"></path>
+      </g>
+    </svg>
+
+    <!-- Top Navigation Bar -->
+    <header class="relative z-30 w-full max-w-7xl mx-auto px-page-margin py-gutter-lg flex items-center justify-between">
+      <a href="#top" class="font-headline text-title-md tracking-tight text-light-on-surface hover:text-light-primary transition-colors duration-state-change ease-state-change">
+        <span data-design-text-token="title-md">ABDUL &amp; CO</span>
+      </a>
+
+      <nav aria-label="Primary" class="flex items-center gap-gutter-xl">
+        <a href="#electrical" class="font-label text-label-lg text-light-on-surface hover:text-light-primary transition-colors duration-state-change ease-state-change">
+          <span data-design-text-token="label-lg">Electrical</span>
+        </a>
+        <a href="#media" class="font-label text-label-lg text-light-on-surface hover:text-light-primary transition-colors duration-state-change ease-state-change">
+          <span data-design-text-token="label-lg">Media</span>
+        </a>
+        <a href="#web" class="font-label text-label-lg text-light-on-surface hover:text-light-primary transition-colors duration-state-change ease-state-change">
+          <span data-design-text-token="label-lg">Web</span>
+        </a>
+        <a href="#team" class="font-label text-label-lg text-light-on-surface hover:text-light-primary transition-colors duration-state-change ease-state-change">
+          <span data-design-text-token="label-lg">Team</span>
+        </a>
+        <a href="#faq" class="font-label text-label-lg text-light-on-surface hover:text-light-primary transition-colors duration-state-change ease-state-change">
+          <span data-design-text-token="label-lg">FAQ</span>
+        </a>
+      </nav>
+
+      <!-- COMPONENT: button-primary -->
+      <button data-component-id="button-primary" data-component-type="button" data-component-variant="primary" type="button" class="inline-flex items-center justify-center rounded-full bg-light-primary text-light-on-primary px-gutter-lg py-gutter-sm font-label text-label-lg transition-transform duration-state-change ease-state-change hover:bg-light-primary-container hover:-translate-y-0.5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary focus-visible:ring-offset-2 active:translate-y-0">
+        <span data-design-text-token="label-lg">Let&#39;s talk</span>
+      </button>
+    </header>
+
+    <!-- Main Hero Stage -->
+    <main class="relative z-20 flex-1 w-full max-w-7xl mx-auto px-page-margin flex flex-col justify-center pb-section">
+
+      <!-- Left-Middle Staggered Discipline Words (No containers or cards) -->
+      <div class="self-start flex flex-col gap-gutter-xs mb-gutter-xl mt-gutter-md" aria-label="Core disciplines">
+        <p class="font-headline text-headline-lg text-light-on-surface">
+          <span data-design-text-token="headline-lg">Media</span>
+        </p>
+        <p class="font-headline text-headline-lg text-light-primary-container pl-section">
+          <span data-design-text-token="headline-lg">Electrical</span>
+        </p>
+        <p class="font-headline text-headline-lg text-light-on-surface">
+          <span data-design-text-token="headline-lg">Web</span>
+        </p>
+      </div>
+
+      <!-- Centerpiece Eyebrow, Giant Frosted 3D Typography, Subline & Proof Line -->
+      <section class="w-full flex flex-col items-center text-center gap-gutter-lg">
+        <p class="font-label text-label-md uppercase text-light-on-surface-variant">
+          <span data-design-text-token="label-md">INDEPENDENT CREATIVE HOUSE</span>
+        </p>
+
+        <!-- Layered 3D Frosted Glass Wordmark -->
+        <div class="relative inline-flex items-center justify-center select-none py-gutter-sm">
+          <span aria-hidden="true" class="absolute inset-0 flex items-center justify-center font-display text-display-lg glass-wordmark-back whitespace-nowrap">ABDUL &amp; CO</span>
+
+          <!-- COMPONENT: typography-display -->
+          <h1 data-component-id="typography-display" data-component-type="typography" data-component-variant="display" data-design-text-token="display-lg" class="relative font-display text-display-lg glass-wordmark-front whitespace-nowrap">ABDUL &amp; CO</h1>
+        </div>
+
+        <!-- Subline -->
+        <!-- COMPONENT: typography-body -->
+        <p data-component-id="typography-body" data-component-type="typography" data-component-variant="body" data-design-text-token="body-lg" class="font-body text-body-lg text-light-on-surface max-w-prose text-pretty">Electrical, media and websites — one cable, three worlds.</p>
+
+        <!-- Proof Line -->
+        <div class="flex flex-wrap items-center justify-center gap-gutter-md font-body text-body-md text-light-on-surface-variant tabular-nums">
+          <span data-design-text-token="body-md">5.1L+ Facebook followers</span>
+          <span aria-hidden="true" class="text-light-outline">•</span>
+          <span data-design-text-token="body-md">476+ posts</span>
+          <span aria-hidden="true" class="text-light-outline">•</span>
+          <span data-design-text-token="body-md">Bengaluru</span>
+        </div>
+      </section>
+
+    </main>
+
+    <!-- Bottom Spacer for Balanced Vertical Framing -->
+    <div class="relative z-20 h-section" aria-hidden="true"></div>
+  </div>
+
+
+
+</body></html>
