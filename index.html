@@ -6,11 +6,11 @@
 .serif{font-family:Fraunces,Georgia,serif}
 /* fixed hand stage behind frosted blur */
 #stage{position:fixed;inset:0;z-index:0;overflow:hidden;background:radial-gradient(60% 50% at 50% 38%,#fff 0,#F5F3EE 70%)}
-#handUp{position:absolute;width:min(46vw,620px);left:50%;top:47%;transform:translate(-50%,-50%);opacity:.95;will-change:transform}
+#handUp{position:absolute;width:min(30vw,380px);left:0;top:0;opacity:1;will-change:transform;transform-origin:62% 3%;filter:drop-shadow(0 20px 40px rgba(80,100,140,.25))}
 #handPoint{position:absolute;width:min(72vw,980px);left:-6%;top:50%;transform:translateY(-50%);opacity:0;transform-origin:18% 42%;will-change:transform,opacity}
-#blur{position:fixed;inset:0;z-index:1;backdrop-filter:blur(16px) saturate(1.15);-webkit-backdrop-filter:blur(16px) saturate(1.15);background:rgba(245,243,238,.18);pointer-events:none}
-main{position:relative;z-index:2}
-section{min-height:100svh;position:relative;padding:110px 5vw 70px}
+#blur{display:none}
+main{position:fixed;inset:0;z-index:2}#spacer{height:380vh}
+section{position:absolute;inset:0;padding:110px 5vw 70px}#chapter{opacity:0;pointer-events:none}
 /* nav */
 nav{position:fixed;top:0;left:0;right:0;z-index:10;height:74px;pointer-events:none}
 nav .half{position:absolute;top:0;height:74px;width:calc(50% - 190px);background:#0a0a0a;pointer-events:auto;display:flex;align-items:center;gap:26px;padding:0 34px;color:#fff;font-size:15px}
@@ -36,7 +36,7 @@ h1{position:absolute;left:50%;top:50%;transform:translate(-38%,-52%);width:min(9
 #rail i.on{background:#FF4D2E;color:#fff;border-color:#FF4D2E}
 @media(max-width:700px){nav .half{width:calc(50% - 70px);padding:0 16px;gap:12px;font-size:13px}nav .hide{display:none}#brand{font-size:20px;top:24px}h1{transform:translate(-50%,-58%);width:92vw}.words{top:auto;bottom:110px;font-size:22px}#handUp{width:92vw}#chapBox{right:5vw;width:88vw;top:20%}#handPoint{width:130vw;left:-30%}}
 </style></head><body>
-<div id="stage"><img id="handUp" src="assets/hand-up.webp" alt=""><img id="handPoint" src="assets/hand-point.webp" alt=""></div>
+<div id="stage"><img id="handUp" src="assets/hand-up.webp" alt=""></div>
 <div id="blur"></div>
 <nav><div class="half l"><a href="#">About</a><span class="dot hide">·</span><a class="hide" href="#">Services</a><span class="dot hide">·</span><a class="hide" href="#">Work</a></div>
 <div id="brand" class="serif">ABDUL &amp; CO</div>
@@ -53,8 +53,49 @@ h1{position:absolute;left:50%;top:50%;transform:translate(-38%,-52%);width:min(9
 <h2 class="serif" id="chapTitle">It starts with a message.</h2><p id="chapText">Tell us on WhatsApp — a home to power, a brand to grow, or a website to build. One message, no forms, no waiting rooms.</p></div>
 <div id="rail"></div>
 </section>
-</main>
+</main><div id="spacer"></div>
 <script src="assets/js/gsap.min.js"></script>
+<script src="assets/js/ScrollTrigger.min.js"></script>
+<script src="assets/js/lenis.min.js"></script>
+<script>
+gsap.registerPlugin(ScrollTrigger);
+const lenis=new Lenis({lerp:.09,syncTouch:false});
+lenis.on('scroll',ScrollTrigger.update);
+gsap.ticker.add(t=>lenis.raf(t*1000));gsap.ticker.lagSmoothing(0);
+/* fingertip = cursor, free follow; scroll rotates same hand horizontal in place */
+const hand=document.getElementById('handUp');let mx=innerWidth*.62,my=innerHeight*.42,cx=mx,cy=my,tilt=0,prog=0;
+addEventListener('pointermove',e=>{tilt=gsap.utils.clamp(-18,18,(e.clientX-mx)*.08);mx=e.clientX;my=e.clientY;});
+const steps=[
+['CHAPTER 01','It starts with a message.','Tell us on WhatsApp — a home to power, a brand to grow, or a website to build. One message, no forms, no waiting rooms.'],
+['CHAPTER 02','We visit & check.','Electrical: we inspect before we touch. Media & web: we study your brand, audience and goals first.'],
+['CHAPTER 03','Quote before work.','Clear price, clear scope, agreed before anything starts. No surprises later.'],
+['CHAPTER 04','Work done safe.','Wiring done right, content that travels, websites that load fast — craft in all three worlds.'],
+['CHAPTER 05','Test & handover.','We test, you check, we hand over — and stay one message away after.']];
+const chips=document.getElementById('chips'),rail=document.getElementById('rail');
+steps.forEach((s,i)=>{const c=document.createElement('div');c.className='chip';c.textContent='0'+(i+1);
+const ang=(-52+i*26)*Math.PI/180,R=Math.min(innerWidth,innerHeight)*.42;
+c.style.left=`calc(6% + ${Math.cos(ang)*R*.55}px)`;c.style.top=`calc(50% + ${Math.sin(ang)*R}px - 32px)`;
+chips.appendChild(c);const r=document.createElement('i');r.textContent='0'+(i+1);rail.appendChild(r);});
+let cur=-1;
+function setStep(i){if(i===cur)return;cur=i;
+document.querySelectorAll('.chip').forEach((c,j)=>c.classList.toggle('on',j===i));
+document.querySelectorAll('#rail i').forEach((c,j)=>c.classList.toggle('on',j===i));
+chapLabel.textContent=steps[i][0];chapTitle.textContent=steps[i][1];chapText.textContent=steps[i][2];}
+setStep(0);
+ScrollTrigger.create({trigger:'#spacer',start:'top top',end:'bottom bottom',scrub:.5,onUpdate:s=>prog=s.progress});
+const clamp=gsap.utils.clamp,smooth=t=>t*t*(3-2*t);
+gsap.ticker.add(()=>{
+ cx+=(mx-cx)*.085;cy+=(my-cy)*.085;tilt*=.94;
+ const t=smooth(clamp(0,1,prog/.16)); /* lil scroll: page passes */
+ const cp=clamp(0,1,(prog-.16)/.84); setStep(Math.min(4,Math.floor(cp*5)));
+ const px=innerWidth*.16,py=innerHeight*.5;
+ const x=cx+(px-cx)*t,y=cy+(py-cy)*t;
+ const rot=tilt*(1-t)+(64+52*cp)*t;
+ const w=hand.offsetWidth,h=hand.offsetHeight,fx=w*.62,fy=h*.03;
+ hand.style.transform=`translate(${x-fx}px,${y-fy}px) rotate(${rot}deg)`;
+ gsap.set('#hero',{opacity:1-t,y:-60*t});gsap.set('#chapter',{opacity:t,y:40*(1-t)});
+});
+</script>
 <script src="assets/js/ScrollTrigger.min.js"></script>
 <script src="assets/js/lenis.min.js"></script>
 <script>
