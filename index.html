@@ -279,7 +279,7 @@
 
     .subline {
       position: absolute;
-      top: 64%;
+      top: 61%;
       left: 50%;
       transform: translateX(-50%);
       width: min(92vw, 800px);
@@ -1098,7 +1098,7 @@
       letterMeshes.push(mesh);
     });
 
-    lettersGroup.position.set(0, -0.22, 0.2);
+    lettersGroup.position.set(0, 2.3, 0.2);
     scene.add(lettersGroup);
 
     /* ---------- Corner Frosted Blue Blobs & Floating Glass Spheres ---------- */
@@ -1143,6 +1143,7 @@
     };
 
     Object.values(cornerForms).forEach(m => cornerGroup.add(m));
+    cornerGroup.visible = false; // screenshot layout is clean: no blobs/bubbles
 
     /* ---------- Background Chunky Pastel Silicone Tubes (~7s seamless loop) ---------- */
     const tubeGroup = new THREE.Group();
@@ -1451,10 +1452,10 @@
       const visHLetters = 2 * Math.tan(THREE.MathUtils.degToRad(camera.fov * 0.5)) * distLetters;
       const visWLetters = visHLetters * aspect;
 
-      const targetWordWidth = isMobile ? visWLetters * 0.88 : visWLetters * 0.76;
+      const targetWordWidth = isMobile ? visWLetters * 0.92 : visWLetters * 0.66;
       const wordScale = targetWordWidth / totalWordWidth;
       lettersGroup.scale.setScalar(wordScale);
-      lettersGroup.position.y = isMobile ? -0.18 : -0.22;
+      lettersGroup.position.y = visHLetters * 0.272; // screenshot layout: word high, centre ~23% from top
 
       // Visible width at tube plane (z ~ -2.4) -> tube diameter 12-17% viewport width
       const distTube = camera.position.z - (-2.4);
