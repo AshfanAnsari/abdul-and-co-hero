@@ -878,7 +878,9 @@
       return envRT.texture;
     }
 
-    scene.environment = createStudioEnv();
+    const studioEnv = createStudioEnv();
+    scene.environment = studioEnv;
+    tubeScene.environment = studioEnv;
 
     /* ---------- Studio Lighting ---------- */
     const ambientLight = new THREE.AmbientLight(0xeaf3ff, 1.25);
@@ -902,12 +904,19 @@
     rimLight.position.set(5, -4, 7);
     scene.add(rimLight);
 
+    /* Same original lights for the tube scene, so the tube shades exactly
+       as in the single-scene Antigravity build (it was unlit after split). */
+    tubeScene.add(ambientLight.clone());
+    const tubeKeyLight = keyLight.clone();
+    tubeScene.add(tubeKeyLight);
+    tubeScene.add(rimLight.clone());
+
     /* ---------- Studio Backdrop Plane (crisp luminous ice-white studio, refracted by glass) ---------- */
     const backdropMat = new THREE.ShaderMaterial({
       toneMapped: false,
       transparent: true,
       uniforms: {
-        uAlpha: { value: 0.42 },
+        uAlpha: { value: 0.0 },
         uInner: { value: new THREE.Color('#ffffff') },
         uMid: { value: new THREE.Color('#f7faff') },
         uOuter: { value: new THREE.Color('#eaf2fe') }
@@ -1089,7 +1098,7 @@
       letterMeshes.push(mesh);
     });
 
-    lettersGroup.position.set(0, 1.55, 0.2);
+    lettersGroup.position.set(0, -0.22, 0.2);
     scene.add(lettersGroup);
 
     /* ---------- Corner Frosted Blue Blobs & Floating Glass Spheres ---------- */
@@ -1442,10 +1451,10 @@
       const visHLetters = 2 * Math.tan(THREE.MathUtils.degToRad(camera.fov * 0.5)) * distLetters;
       const visWLetters = visHLetters * aspect;
 
-      const targetWordWidth = isMobile ? visWLetters * 0.92 : visWLetters * 0.66;
+      const targetWordWidth = isMobile ? visWLetters * 0.88 : visWLetters * 0.76;
       const wordScale = targetWordWidth / totalWordWidth;
       lettersGroup.scale.setScalar(wordScale);
-      lettersGroup.position.y = isMobile ? 1.35 : 1.55;
+      lettersGroup.position.y = isMobile ? -0.18 : -0.22;
 
       // Visible width at tube plane (z ~ -2.4) -> tube diameter 12-17% viewport width
       const distTube = camera.position.z - (-2.4);
