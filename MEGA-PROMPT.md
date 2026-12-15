@@ -1,0 +1,8 @@
+# ABDUL & CO HERO — Antigravity mega-prompt
+Identity: one self-contained HTML hero, blue glassy depth (Nano Banana reference attached: gemini-depth-hero-crop.png) + yourcreative.com.au tube moving in BACKGROUND.
+Hard constraints: single HTML file, Three.js CDN allowed, GSAP allowed, no deploy, real text nav/words, 1440x810 desktop + 390x844 phone.
+Layout: nav ABDUL & CO left, Electrical Media Web Team FAQ centre, dark blue pill Let's talk right. Eyebrow INDEPENDENT CREATIVE HOUSE centre above main word. Giant glassy ABDUL & CO centre (frosted blue 3D depth letters like reference, glossy, translucent). Left middle words staggered unsymmetrical: Media (ink), Electrical (blue, offset right), Web (ink). Subline: Electrical, media and websites — one cable, three worlds. Proof corners: 5.1L+ Facebook followers / 476+ posts · Bengaluru. Frosted blue blobs/bubbles corners depth layers.
+Tube (background, always behind letters/words/nav): three chunky pastel noodles chase blue #A8C4F0 -> green #C4DEA8 -> peach #F6A48C -> brief empty, ~7s seamless loop, diameter 12-17% viewport width, rounded tapered caps entering/exiting edges, blue central loop-de-loop self-occlusion, green wide S, peach tall right S, matte inflated silicone pale centre ridge saturated edges, no cursor reaction.
+Behaviour: entrance blur-sharpen stagger, hover Media/Electrical/Web recolours active word only, phone tap cycles.
+Acceptance: screenshot 1440x810 matches reference composition; tube phases blue/green/peach screenshots; letters glassy not flat; no tube in front of text.
+Negatives: no centred boring hero, no blocks/containers around words, no invented copy, no deploy.

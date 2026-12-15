@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Abdul & Co — Tube Hero Trial</title>
+<style>
+*{margin:0;box-sizing:border-box;font-family:Inter,system-ui,sans-serif}
+body{height:100vh;overflow:hidden;background:linear-gradient(160deg,#f4f9ff,#e8f2ff 55%,#dceeff);color:#101828}
+.blob{position:absolute;border-radius:50%;background:radial-gradient(circle at 32% 28%,#fff,#bcd9ff 45%,#8fc0ff);filter:blur(2px);opacity:.75;will-change:transform}
+nav{position:relative;z-index:9;display:flex;justify-content:space-between;align-items:center;padding:22px 48px;border-bottom:1px solid #d7e6f7;font-size:15px}
+nav b{letter-spacing:.04em}nav .links{display:flex;gap:34px;color:#344054}
+.cta{background:#0b4fd6;color:#fff;padding:11px 24px;border-radius:999px;font-weight:600}
+.words{position:absolute;left:56px;top:23%;z-index:9;font-size:34px;font-weight:800;line-height:1.25}
+.words div{cursor:pointer;transition:transform .35s,color .35s}
+.words div:hover{transform:translateX(8px)}
+.words .off{margin-left:44px}
+.eyebrow{position:absolute;top:27%;left:0;right:0;text-align:center;letter-spacing:.34em;font-size:14px;color:#344054;z-index:2}
+.stage{position:absolute;inset:0;display:grid;place-items:center;will-change:transform}
+.word{position:absolute;font-size:clamp(80px,12.5vw,190px);font-weight:900;letter-spacing:.01em;white-space:nowrap;
+ background:linear-gradient(180deg,#eaf5ff 0%,#a9d1ff 38%,#5ea6f7 62%,#cfe7ff 100%);
+ -webkit-background-clip:text;background-clip:text;color:transparent;
+ -webkit-text-stroke:2px rgba(120,180,245,.65);
+ filter:drop-shadow(0 14px 18px rgba(70,140,230,.35)) drop-shadow(0 2px 0 rgba(255,255,255,.8))}
+.word.back{z-index:2}
+svg.tube{position:absolute;inset:0;width:100%;height:100%;z-index:3;overflow:visible}
+.word.front{z-index:4;clip-path:polygon(0 0,17% 0,17% 100%,0 100%, 33% 0,50% 0,50% 100%,33% 100%, 66% 0,83% 0,83% 100%,66% 100%)}
+.sub{position:absolute;top:64%;left:0;right:0;text-align:center;font-size:19px;color:#1d2939;z-index:9}
+.proof{position:absolute;bottom:28px;left:48px;right:48px;display:flex;justify-content:space-between;color:#667085;font-size:14px;z-index:9}
+</style></head><body>
+<div class="blob" data-depth="18" style="width:340px;height:340px;right:-110px;top:-130px"></div>
+<div class="blob" data-depth="30" style="width:120px;height:120px;left:24%;top:17%"></div>
+<div class="blob" data-depth="24" style="width:150px;height:150px;left:9%;bottom:8%"></div>
+<div class="blob" data-depth="36" style="width:80px;height:80px;right:16%;bottom:20%"></div>
+<div class="blob" data-depth="14" style="width:380px;height:380px;right:-140px;bottom:-190px"></div>
+<nav><b>ABDUL &amp; CO</b><div class="links"><span>Electrical</span><span>Media</span><span>Web</span><span>Team</span><span>FAQ</span></div><span class="cta">Let's talk</span></nav>
+<div class="words" id="words">
+ <div data-c="#d6336c">Media</div>
+ <div class="off" data-c="#1f6bff" style="color:#1f6bff">Electrical</div>
+ <div data-c="#6d28d9">Web</div>
+</div>
+<p class="eyebrow">INDEPENDENT CREATIVE HOUSE</p>
+<div class="stage" id="stage">
+ <div class="word back">ABDUL &amp; CO</div>
+ <svg class="tube" viewBox="0 0 1440 810" preserveAspectRatio="none" aria-hidden="true">
+  <defs><linearGradient id="g" x1="0" x2="1"><stop offset="0" stop-color="#7db8ff"/><stop offset=".5" stop-color="#1663e8"/><stop offset="1" stop-color="#7db8ff"/></linearGradient></defs>
+  <path id="shadow" fill="none" stroke="rgba(60,130,220,.28)" stroke-width="15" stroke-linecap="round"/>
+  <path id="tube" fill="none" stroke="url(#g)" stroke-width="11" stroke-linecap="round"/>
+  <path id="shine" fill="none" stroke="rgba(255,255,255,.75)" stroke-width="3" stroke-linecap="round"/>
+  <circle id="spark" r="9" fill="#fff"/><circle id="sparkGlow" r="22" fill="rgba(140,200,255,.45)"/>
+ </svg>
+ <div class="word front">ABDUL &amp; CO</div>
+</div>
+<p class="sub">Electrical, media and websites — one cable, three worlds.</p>
+<div class="proof"><span>5.1L+ Facebook followers</span><span>476+ posts · Bengaluru</span></div>
+<script>
+const tube=document.getElementById('tube'),shadow=document.getElementById('shadow'),shine=document.getElementById('shine'),
+spark=document.getElementById('spark'),glow=document.getElementById('sparkGlow'),stage=document.getElementById('stage');
+let leanX=0,leanY=0,tX=0,tY=0;
+addEventListener('pointermove',e=>{tX=(e.clientX/innerWidth-.5);tY=(e.clientY/innerHeight-.5)});
+function frame(t){
+ leanX+=(tX-leanX)*.045;leanY+=(tY-leanY)*.045;
+ stage.style.transform=`translate(${leanX*16}px,${leanY*10}px)`;
+ document.querySelectorAll('.blob').forEach(b=>{const d=+b.dataset.depth;b.style.transform=`translate(${-leanX*d}px,${-leanY*d}px)`});
+ // travelling sine wave: amplitude peaks alternate so tube loops over/under letter bands
+ let d='';
+ for(let x=-60;x<=1500;x+=30){
+   const p=x/1440, y=405+Math.sin(p*Math.PI*5+t*.0016)*118*(0.72+0.28*Math.sin(t*.0007+p*3))+leanY*36;
+   d+=(x===-60?'M':'L')+x.toFixed(0)+' '+y.toFixed(1)+' ';
+ }
+ tube.setAttribute('d',d);shine.setAttribute('d',d);
+ shadow.setAttribute('d',d);shadow.style.transform='translateY(16px)';
+ const L=tube.getTotalLength(),pt=tube.getPointAtLength((t*.09)%L);
+ spark.setAttribute('cx',pt.x);spark.setAttribute('cy',pt.y);
+ glow.setAttribute('cx',pt.x);glow.setAttribute('cy',pt.y);
+ requestAnimationFrame(frame);
+}
+requestAnimationFrame(frame);
+// hover: tube + active word colour (Electrical default blue; Media pink; Web violet)
+const grad=document.querySelectorAll('#g stop');
+document.querySelectorAll('#words div').forEach(w=>{
+ w.addEventListener('pointerenter',()=>{
+   document.querySelectorAll('#words div').forEach(o=>o.style.color='#101828');
+   w.style.color=w.dataset.c;
+   grad[0].setAttribute('stop-color',w.dataset.c);grad[1].setAttribute('stop-color',w.dataset.c);grad[2].setAttribute('stop-color',w.dataset.c);
+   sparkGlow.setAttribute('fill',w.dataset.c+'66');
+ });
+});
+</script></body></html>
