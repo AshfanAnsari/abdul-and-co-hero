@@ -127,14 +127,15 @@
       z-index: -1;
     }
 
+    /* Symmetrical: equal black halves, centred notch gap */
     .site-nav::before {
       left: 0;
-      width: 210px;
+      width: calc(50% - 6vw);
     }
 
     .site-nav::after {
       right: 0;
-      width: min(680px, 62vw);
+      width: calc(50% - 6vw);
     }
 
     .brand {
@@ -497,12 +498,12 @@
       }
 
       .site-nav::before {
-        width: 176px;
+        width: calc(50% - 24px);
         height: 64px;
       }
 
       .site-nav::after {
-        width: 168px;
+        width: calc(50% - 24px);
         height: 64px;
       }
 
