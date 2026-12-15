@@ -85,9 +85,9 @@
       inset: 0;
       z-index: 2;
       pointer-events: none;
-      background: transparent;
-      backdrop-filter: blur(7px) saturate(1.18);
-      -webkit-backdrop-filter: blur(7px) saturate(1.18);
+      background: rgba(242, 247, 254, 0.30);
+      backdrop-filter: blur(16px) saturate(1.35);
+      -webkit-backdrop-filter: blur(16px) saturate(1.35);
     }
 
     #hero-canvas {
@@ -907,7 +907,7 @@
       toneMapped: false,
       transparent: true,
       uniforms: {
-        uAlpha: { value: 0.10 },
+        uAlpha: { value: 0.42 },
         uInner: { value: new THREE.Color('#ffffff') },
         uMid: { value: new THREE.Color('#f7faff') },
         uOuter: { value: new THREE.Color('#eaf2fe') }
