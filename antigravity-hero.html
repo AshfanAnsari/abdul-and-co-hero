@@ -68,7 +68,7 @@
       top: 0;
       opacity: 1;
       will-change: transform;
-      transform-origin: 62% 3%;
+      transform-origin: 60% 7.5%;
       filter: drop-shadow(0 26px 52px rgba(10,60,40,.35));
       user-select: none;
       -webkit-user-drag: none;
@@ -818,11 +818,11 @@
       const tipX = cx + (arcTipX - cx) * t;
       const tipY = cy + (arcTipY - cy) * t;
 
-      // Keep transform-origin at exact fingertip (62%w, 3%h)
+      // Keep transform-origin at exact fingertip (60%w, 7.5%h)
       const w = handEl.offsetWidth || g.handW;
       const h = handEl.offsetHeight || g.handH;
-      const fx = w * 0.62;
-      const fy = h * 0.03;
+      const fx = w * 0.60;
+      const fy = h * 0.075;
 
       handEl.style.transform = `translate3d(${(tipX - fx).toFixed(2)}px, ${(tipY - fy).toFixed(2)}px, 0) rotate(${rot.toFixed(3)}deg)`;
 
