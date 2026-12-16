@@ -4,19 +4,19 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <title>ABDUL &amp; CO — We power homes, grow brands &amp; build websites</title>
-  <meta name="description" content="Abdul & Co — Electrical, Media & Web craft in Bengaluru. One continuous studio for homes, brands and websites.">
+  <meta name="description" content="Abdul &amp; Co — Electrical, Media &amp; Web craft in Bengaluru. One continuous studio for homes, brands and websites.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <style>
     :root {
-      --bg: #F5F3EE;
-      --ink: #111111;
-      --muted: #4A5550;
-      --accent-blue: #2563EB;
-      --accent-coral: #FF4D2E;
-      --accent-violet: #9B7BFF;
-      --proof-slate: #33475E;
+      --bg: #DDECEB;
+      --ink: #0C1414;
+      --muted: #1E3232;
+      --accent-blue: #1B54C2;
+      --accent-coral: #E84A2F;
+      --accent-teal: #0F4C4C;
+      --proof-slate: #16292A;
     }
     * { margin: 0; padding: 0; box-sizing: border-box; }
     html { scroll-behavior: auto; }
@@ -29,55 +29,152 @@
     }
     .serif { font-family: "Fraunces", Georgia, serif; }
 
-    /* Continuous background stage + blurred greenish hand */
+    /* =====================================================================
+       WHY ZERO LAYER STACK (strictly back-to-front inside #stage, z-index 0)
+       1. Teal ice/water base (#bgBase)
+       2. Submerged hand with depth gradient + cyan dissolve + water refraction
+       3. Specular reflection rim screen (.hand-rim)
+       4. Frosted ice / caustic veil IN FRONT of hand (#iceVeil)
+       5. Sharp foreground UI (<main> z-index 2, <header> z-index 10)
+       ===================================================================== */
     #stage {
       position: fixed;
       inset: 0;
       z-index: 0;
       overflow: hidden;
-      background:
-        url('assets/bg-teal.webp') center/cover no-repeat;
       pointer-events: none;
-    }
-    .ambient {
-      position: absolute;
-      border-radius: 50%;
-      pointer-events: none;
-      will-change: transform;
-    }
-    .ambient.a1 {
-      width: 66vw;
-      height: 66vw;
-      left: -14vw;
-      top: -18vw;
-      background: radial-gradient(circle, rgba(132, 186, 152, 0.14) 0%, rgba(132, 186, 152, 0) 68%);
-    }
-    .ambient.a2 {
-      width: 58vw;
-      height: 58vw;
-      right: -12vw;
-      bottom: -16vw;
-      background: radial-gradient(circle, rgba(110, 168, 134, 0.12) 0%, rgba(110, 168, 134, 0) 68%);
+      background: #4E8F8E;
     }
 
-    #handUp {
+    /* Layer 1: Teal base */
+    #bgBase {
       position: absolute;
-      width: min(33vw, 430px);
-      height: auto;
+      inset: -4%;
+      background: url('assets/bg-teal.webp') center/cover no-repeat;
+      will-change: transform;
+    }
+
+    /* Layer 2 + 3: Perspective stage for lying-flat / foreshortened submerged hand */
+    #handPerspective {
+      position: absolute;
+      inset: 0;
+      perspective: 920px;
+      perspective-origin: 50% 62%;
+      pointer-events: none;
+    }
+
+    #handRig {
+      position: absolute;
       left: 0;
       top: 0;
-      opacity: 1;
-      will-change: transform;
+      width: min(36vw, 480px);
+      aspect-ratio: 675 / 900;
       transform-origin: 60% 7.5%;
-      filter: drop-shadow(0 26px 52px rgba(10,60,40,.35));
+      transform-style: preserve-3d;
+      will-change: transform;
       user-select: none;
+      -webkit-user-select: none;
+      /* Depth fade from vivid sharp fingertip -> dissolved underwater wrist */
+      -webkit-mask-image: linear-gradient(
+        180deg,
+        rgba(0, 0, 0, 1) 0%,
+        rgba(0, 0, 0, 0.98) 28%,
+        rgba(0, 0, 0, 0.78) 58%,
+        rgba(0, 0, 0, 0.34) 84%,
+        rgba(0, 0, 0, 0) 100%
+      );
+      mask-image: linear-gradient(
+        180deg,
+        rgba(0, 0, 0, 1) 0%,
+        rgba(0, 0, 0, 0.98) 28%,
+        rgba(0, 0, 0, 0.78) 58%,
+        rgba(0, 0, 0, 0.34) 84%,
+        rgba(0, 0, 0, 0) 100%
+      );
+    }
+
+    #handImg {
+      display: block;
+      width: 100%;
+      height: 100%;
+      object-fit: fill;
+      filter: url(#waterRefract);
+      pointer-events: none;
       -webkit-user-drag: none;
     }
 
-    /* Frosted glass veil over the hand, strictly behind UI/text */
-    #blur{display:none}
+    /* Hand depth gradient: fingertip vivid sharp -> wrist cyan dissolve */
+    .hand-cyan {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      background: linear-gradient(
+        180deg,
+        rgba(20, 130, 126, 0) 10%,
+        rgba(22, 136, 136, 0.28) 38%,
+        rgba(18, 114, 120, 0.72) 70%,
+        rgba(14, 92, 102, 0.96) 96%
+      );
+      -webkit-mask: url('assets/hand-green.webp') center / 100% 100% no-repeat;
+      mask: url('assets/hand-green.webp') center / 100% 100% no-repeat;
+    }
 
-    /* Fixed symmetrical black notched nav */
+    /* Layer 3: Reflection rim screen over hand silhouette */
+    .hand-rim {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      mix-blend-mode: screen;
+      background: linear-gradient(
+        142deg,
+        rgba(224, 255, 250, 0.50) 0%,
+        rgba(176, 248, 238, 0.20) 24%,
+        rgba(128, 224, 218, 0.02) 48%,
+        rgba(172, 244, 234, 0.14) 76%,
+        rgba(116, 206, 200, 0) 100%
+      );
+      -webkit-mask: url('assets/hand-green.webp') center / 100% 100% no-repeat;
+      mask: url('assets/hand-green.webp') center / 100% 100% no-repeat;
+    }
+
+    /* Layer 4: Frosted ice & caustic veil IN FRONT of the hand, strictly behind UI */
+    #iceVeil {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+    }
+    #iceBlur {
+      position: absolute;
+      inset: 0;
+      backdrop-filter: blur(1.8px) saturate(1.06);
+      -webkit-backdrop-filter: blur(1.8px) saturate(1.06);
+    }
+    #iceBlurDeep {
+      position: absolute;
+      inset: 0;
+      backdrop-filter: blur(7.5px);
+      -webkit-backdrop-filter: blur(7.5px);
+      -webkit-mask-image: linear-gradient(180deg, rgba(0,0,0,0.04) 0%, rgba(0,0,0,0.28) 52%, rgba(0,0,0,0.92) 100%);
+      mask-image: linear-gradient(180deg, rgba(0,0,0,0.04) 0%, rgba(0,0,0,0.28) 52%, rgba(0,0,0,0.92) 100%);
+    }
+    #iceCaustics {
+      position: absolute;
+      inset: -4%;
+      background: url('assets/bg-teal.webp') center/cover no-repeat;
+      opacity: 0.34;
+      mix-blend-mode: screen;
+      will-change: transform;
+    }
+    #iceFrostTint {
+      position: absolute;
+      inset: 0;
+      background:
+        linear-gradient(180deg, rgba(226, 246, 244, 0.30) 0%, rgba(196, 232, 229, 0.24) 62%, rgba(192, 232, 230, 0.38) 100%);
+    }
+
+    /* =====================================================================
+       LAYER 5: SHARP UI — Black symmetrical notched nav + pinned scene
+       ===================================================================== */
     header {
       position: fixed;
       top: 0;
@@ -129,7 +226,7 @@
       text-decoration: none;
     }
     .pill {
-      background: var(--accent-violet);
+      background: var(--accent-teal);
       color: #fff;
       border-radius: 999px;
       padding: 11px 22px;
@@ -137,20 +234,36 @@
       white-space: nowrap;
       transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1), background-color 0.2s ease;
     }
-    .pill:hover { opacity: 1; transform: translateY(-1px); background: #8A66FF; }
+    .pill:hover { opacity: 1; transform: translateY(-1px); background: #146363; }
 
-    /* Pinned viewport + 250vh scroll track */
-    main {
-      position: fixed;
-      inset: 0;
+    /* Scroll pin wrapper: +=400% constrained scroll */
+    #scrollTrack {
+      position: relative;
       z-index: 2;
+      width: 100%;
+    }
+    main {
+      position: relative;
+      width: 100%;
+      height: 100vh;
+      height: 100svh;
+      overflow: hidden;
       pointer-events: none;
     }
-    #spacer { height: 250vh; }
     section {
       position: absolute;
       inset: 0;
       padding: 110px 5vw 70px;
+    }
+
+    /* Invisible wall overflow-hidden line masks (NO fade) */
+    .line-mask {
+      display: block;
+      overflow: hidden;
+    }
+    .line-inner {
+      display: block;
+      will-change: transform;
     }
 
     /* Hero */
@@ -163,7 +276,7 @@
       font-size: clamp(24px, 2.5vw, 36px);
       line-height: 1.52;
     }
-    .words .w-item { will-change: transform, opacity; }
+    .words .w-item { display: block; }
     .words .e { color: var(--accent-blue); margin-left: 34px; }
     .words .w { margin-left: 12px; }
 
@@ -179,18 +292,18 @@
       line-height: 1.08;
       letter-spacing: -0.015em;
     }
-    h1 .hero-line {
-      display: block;
-      will-change: transform, opacity;
-      transform-origin: center center;
-    }
+    h1 .hero-line { display: block; }
 
-    #scrollCue {
+    #scrollCueWrap {
       position: absolute;
       left: 50%;
       bottom: 34px;
       transform: translateX(-50%);
-      background: #111;
+      overflow: hidden;
+    }
+    #scrollCue {
+      display: inline-block;
+      background: #0E1515;
       color: #fff;
       border: 0;
       border-radius: 999px;
@@ -200,10 +313,10 @@
       font-weight: 700;
       letter-spacing: 0.14em;
       cursor: pointer;
-      will-change: transform, opacity;
-      transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1), background-color 0.2s ease;
+      will-change: transform;
+      transition: background-color 0.2s ease;
     }
-    #scrollCue:hover { background: #262626; transform: translateX(-50%) translateY(-2px); }
+    #scrollCue:hover { background: #213030; }
 
     .proof {
       position: absolute;
@@ -211,70 +324,92 @@
       font-size: 14px;
       font-weight: 600;
       color: var(--proof-slate);
-      will-change: transform, opacity;
     }
     .pl { left: 5vw; }
     .pr { right: 5vw; }
 
-    /* Chapter stage (in-place NiceCrate transition) */
+    /* Chapter stage & rotating circular dial meter (IN FRONT of fixed finger) */
     #chapter {
-      height: 100svh;
       pointer-events: none;
     }
     #chapter.active { pointer-events: auto; }
 
-    #chips {
+    #dialStage {
       position: absolute;
       inset: 0;
       pointer-events: none;
     }
+    #dialMover {
+      position: absolute;
+      left: 0;
+      top: 0;
+      width: 0;
+      height: 0;
+      will-change: transform;
+    }
+    #dialRotor {
+      position: absolute;
+      left: 0;
+      top: 0;
+      will-change: transform;
+      pointer-events: none;
+    }
+    #dialSvg {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      overflow: visible;
+      pointer-events: none;
+    }
+
     .chip {
       position: absolute;
-      width: 62px;
-      height: 62px;
-      margin-left: -31px;
-      margin-top: -31px;
+      width: 60px;
+      height: 60px;
+      margin-left: -30px;
+      margin-top: -30px;
       background: transparent;
       border: 0;
       padding: 0;
       cursor: pointer;
       pointer-events: auto;
       z-index: 3;
-      will-change: transform, opacity;
+      will-change: transform;
     }
     .chip-face {
       width: 100%;
       height: 100%;
       border-radius: 16px;
-      background: rgba(255, 255, 255, 0.88);
-      border: 1px solid rgba(17, 17, 17, 0.10);
-      box-shadow: 0 10px 26px rgba(17, 17, 17, 0.06);
+      background: rgba(244, 250, 249, 0.90);
+      border: 1px solid rgba(14, 21, 21, 0.16);
+      box-shadow: 0 10px 26px rgba(10, 32, 32, 0.10);
       display: grid;
       place-items: center;
       font-family: inherit;
       font-weight: 800;
-      font-size: 19px;
-      color: #8A8E8B;
-      transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1), background-color 0.28s ease, color 0.28s ease, border-color 0.28s ease, box-shadow 0.28s ease;
+      font-size: 18px;
+      color: #4D6260;
+      will-change: transform;
+      transition: background-color 0.24s ease, color 0.24s ease, border-color 0.24s ease, box-shadow 0.24s ease;
     }
     .chip:hover .chip-face {
-      border-color: rgba(17, 17, 17, 0.25);
+      border-color: rgba(14, 21, 21, 0.36);
       color: var(--ink);
     }
     .chip.on .chip-face {
       background: var(--accent-coral);
       color: #fff;
       border-color: var(--accent-coral);
-      transform: scale(1.14) rotate(-4deg);
-      box-shadow: 0 14px 30px rgba(255, 77, 46, 0.28);
+      box-shadow: 0 14px 30px rgba(232, 74, 47, 0.30);
     }
 
     #chapBox {
       position: absolute;
       right: 6vw;
       top: 50%;
-      transform: translateY(-54%);
-      width: min(560px, 43vw);
+      transform: translateY(-52%);
+      width: min(560px, 44vw);
       display: grid;
       align-items: center;
     }
@@ -287,11 +422,10 @@
       display: flex;
       align-items: center;
       gap: 12px;
-      will-change: transform, opacity;
     }
     .chap-badge {
       display: inline-block;
-      background: #111;
+      background: #0E1515;
       color: #fff;
       padding: 5px 11px;
       border-radius: 6px;
@@ -306,57 +440,57 @@
       color: var(--muted);
     }
     .chap-slide h2 {
-      font-size: clamp(38px, 4.6vw, 72px);
+      font-size: clamp(38px, 4.5vw, 70px);
       font-weight: 500;
-      line-height: 1.05;
+      line-height: 1.08;
       letter-spacing: -0.015em;
       margin: 18px 0 16px;
-      will-change: transform, opacity;
     }
     .chap-slide p {
       font-size: 18px;
       line-height: 1.62;
-      color: #3E4340;
+      color: #1F302F;
       max-width: 470px;
-      will-change: transform, opacity;
     }
 
-    #rail {
+    #railMask {
       position: absolute;
       bottom: 42px;
       right: 6vw;
+      overflow: hidden;
+    }
+    #rail {
       display: flex;
       gap: 10px;
       align-items: center;
       font-size: 12px;
       font-weight: 700;
-      will-change: transform, opacity;
+      will-change: transform;
     }
     #rail button {
       width: 36px;
       height: 36px;
-      border: 1px solid rgba(17, 17, 17, 0.14);
+      border: 1px solid rgba(14, 21, 21, 0.18);
       border-radius: 9px;
       display: grid;
       place-items: center;
       font-family: inherit;
       font-size: 12px;
       font-weight: 700;
-      color: #7D827F;
-      background: rgba(255, 255, 255, 0.68);
+      color: #4D6260;
+      background: rgba(244, 250, 249, 0.78);
       cursor: pointer;
-      transition: background-color 0.25s ease, color 0.25s ease, border-color 0.25s ease, transform 0.25s ease;
+      transition: background-color 0.25s ease, color 0.25s ease, border-color 0.25s ease;
     }
     #rail button.done {
-      background: #111;
+      background: #0E1515;
       color: #fff;
-      border-color: #111;
+      border-color: #0E1515;
     }
     #rail button.on {
       background: var(--accent-coral);
       color: #fff;
       border-color: var(--accent-coral);
-      transform: translateY(-2px);
     }
     #railNext {
       margin-left: 10px;
@@ -380,24 +514,25 @@
       nav .r { border-radius: 0 0 0 22px; }
       nav .hide { display: none; }
       #brand { font-size: 19px; top: 21px; }
-      .pill { padding: 9px 15px; font-size: 13px; }
+      .pill { padding: 9px 14px; font-size: 13px; }
 
-      #handUp { width: min(68vw, 270px); }
+      #handRig { width: min(62vw, 250px); }
 
       h1 {
-        top: 40%;
+        top: 38%;
         left: 50%;
         transform: translate(-50%, -50%);
         width: 90vw;
-        font-size: clamp(34px, 10.2vw, 48px);
+        font-size: clamp(34px, 10vw, 46px);
       }
       .words {
         top: auto;
-        bottom: 116px;
+        bottom: 120px;
         left: 6vw;
         font-size: 21px;
       }
-      #scrollCue { bottom: 68px; padding: 8px 16px; }
+      #scrollCueWrap { bottom: 68px; }
+      #scrollCue { padding: 8px 16px; }
       .proof { bottom: 22px; font-size: 12px; }
       .pl { left: 6vw; }
       .pr { right: 6vw; }
@@ -416,7 +551,7 @@
         left: 6vw;
         right: 6vw;
         top: auto;
-        bottom: 102px;
+        bottom: 100px;
         transform: none;
         width: auto;
       }
@@ -428,86 +563,108 @@
         font-size: 15px;
         line-height: 1.55;
       }
-      #rail {
+      #railMask {
         left: 6vw;
         right: 6vw;
-        bottom: 28px;
+        bottom: 26px;
+      }
+      #rail {
         gap: 7px;
+        width: 100%;
       }
       #rail button { width: 31px; height: 31px; font-size: 11px; border-radius: 8px; }
       #railNext { margin-left: auto; font-size: 10px; }
     }
 
     @media (prefers-reduced-motion: reduce) {
-      #handUp { transition: none; }
+      #handRig, #dialMover, #dialRotor { transition: none; }
     }
   </style>
 </head>
 <body>
-  <!-- SVG color matrix for translucent botanical-green ghost hand -->
+  <!-- SVG underwater refraction displacement filter -->
   <svg width="0" height="0" style="position:absolute" aria-hidden="true">
     <defs>
-      <filter id="greenGhost" color-interpolation-filters="sRGB">
-        <feColorMatrix type="matrix" values="
-          0.16 0.38 0.06 0 -0.11
-          0.22 0.70 0.14 0 -0.02
-          0.14 0.42 0.14 0 -0.06
-          0    0    0    0.98 0"/>
+      <filter id="waterRefract" x="-8%" y="-8%" width="116%" height="116%" color-interpolation-filters="sRGB">
+        <feTurbulence type="fractalNoise" baseFrequency="0.014 0.022" numOctaves="2" seed="9" result="noise" />
+        <feDisplacementMap in="SourceGraphic" in2="noise" scale="7" xChannelSelector="R" yChannelSelector="G" />
       </filter>
     </defs>
   </svg>
 
+  <!-- Why Zero submerged hand stage: strictly behind frosted ice veil and sharp UI -->
   <div id="stage" aria-hidden="true">
-    <div class="ambient a1"></div>
-    <div class="ambient a2"></div>
-    <img id="handUp" src="assets/hand-green.webp" alt="">
+    <div id="bgBase"></div>
+    <div id="handPerspective">
+      <div id="handRig">
+        <img id="handImg" src="assets/hand-green.webp" alt="">
+        <div class="hand-cyan"></div>
+        <div class="hand-rim"></div>
+      </div>
+    </div>
+    <div id="iceVeil">
+      <div id="iceBlur"></div>
+      <div id="iceBlurDeep"></div>
+      <div id="iceCaustics"></div>
+      <div id="iceFrostTint"></div>
+    </div>
   </div>
-  <div id="blur" aria-hidden="true"></div>
 
   <header>
     <nav aria-label="Primary">
       <div class="half l">
         <a href="#hero" data-jump="0">About</a>
         <span class="dot hide" aria-hidden="true">·</span>
-        <a class="hide" href="#chapter" data-jump="0.24">Services</a>
+        <a class="hide" href="#chapter" data-jump="0.184">Services</a>
         <span class="dot hide" aria-hidden="true">·</span>
-        <a class="hide" href="#chapter" data-jump="0.82">Work</a>
+        <a class="hide" href="#chapter" data-jump="0.778">Work</a>
       </div>
       <a id="brand" class="serif" href="#hero" data-jump="0">ABDUL &amp; CO</a>
       <div class="half r">
-        <a class="hide" href="#chapter" data-jump="0.44">Journal</a>
+        <a class="hide" href="#chapter" data-jump="0.382">Journal</a>
         <span class="dot hide" aria-hidden="true">·</span>
-        <a class="hide" href="#chapter" data-jump="1">Contact</a>
-        <a class="pill" href="#chapter" data-jump="0.22">Let's talk</a>
+        <a class="hide" href="#chapter" data-jump="0.976">Contact</a>
+        <a class="pill" href="#chapter" data-jump="0.184">Let's talk</a>
       </div>
     </nav>
   </header>
 
-  <main>
-    <section id="hero" aria-label="Introduction">
-      <div class="words">
-        <div class="w-item">Media</div>
-        <div class="w-item e">Electrical</div>
-        <div class="w-item w">Web</div>
-      </div>
-      <h1 class="serif">
-        <span class="hero-line">We power homes,</span>
-        <span class="hero-line">grow brands</span>
-        <span class="hero-line">&amp; build websites.</span>
-      </h1>
-      <button id="scrollCue" type="button" aria-label="Scroll to how we work">SCROLL</button>
-      <div class="proof pl">5.1L+ Facebook followers</div>
-      <div class="proof pr">476+ posts · Bengaluru</div>
-    </section>
+  <div id="scrollTrack">
+    <main id="scene">
+      <section id="hero" aria-label="Introduction">
+        <div class="words">
+          <div class="w-item"><span class="line-mask"><span class="line-inner hero-exit-line">Media</span></span></div>
+          <div class="w-item e"><span class="line-mask"><span class="line-inner hero-exit-line">Electrical</span></span></div>
+          <div class="w-item w"><span class="line-mask"><span class="line-inner hero-exit-line">Web</span></span></div>
+        </div>
+        <h1 class="serif">
+          <span class="line-mask hero-line"><span class="line-inner hero-exit-line">We power homes,</span></span>
+          <span class="line-mask hero-line"><span class="line-inner hero-exit-line">grow brands</span></span>
+          <span class="line-mask hero-line"><span class="line-inner hero-exit-line">&amp; build websites.</span></span>
+        </h1>
+        <div id="scrollCueWrap">
+          <button id="scrollCue" type="button" aria-label="Scroll to how we work">SCROLL</button>
+        </div>
+        <div class="proof pl"><span class="line-mask"><span class="line-inner hero-exit-line">5.1L+ Facebook followers</span></span></div>
+        <div class="proof pr"><span class="line-mask"><span class="line-inner hero-exit-line">476+ posts · Bengaluru</span></span></div>
+      </section>
 
-    <section id="chapter" aria-label="How we work" aria-hidden="true">
-      <div id="chips"></div>
-      <div id="chapBox"></div>
-      <div id="rail"></div>
-    </section>
-  </main>
-
-  <div id="spacer" aria-hidden="true"></div>
+      <section id="chapter" aria-label="How we work" aria-hidden="true">
+        <div id="dialStage">
+          <div id="dialMover">
+            <div id="dialRotor">
+              <svg id="dialSvg" aria-hidden="true"></svg>
+              <div id="chips"></div>
+            </div>
+          </div>
+        </div>
+        <div id="chapBox"></div>
+        <div id="railMask">
+          <div id="rail"></div>
+        </div>
+      </section>
+    </main>
+  </div>
 
   <script src="assets/js/gsap.min.js"></script>
   <script src="assets/js/ScrollTrigger.min.js"></script>
@@ -522,29 +679,31 @@
       ['CHAPTER 04', 'Work done safe.', 'Wiring done right, content that travels, websites that load fast — craft in all three worlds.'],
       ['CHAPTER 05', 'Test & handover.', 'We test, you check, we hand over — and stay one message away after.']
     ];
+    const nextLabels = ['UP NEXT \u2192 VISIT', 'UP NEXT \u2192 QUOTE', 'UP NEXT \u2192 CRAFT', 'UP NEXT \u2192 HANDOVER', 'READY TO START'];
 
-    const chipsEl = document.getElementById('chips');
-    const chapBoxEl = document.getElementById('chapBox');
-    const railEl = document.getElementById('rail');
+    // Dwell centers across 0..1 timeline
+    const chapterScrollStops = [0.184, 0.382, 0.580, 0.778, 0.976];
+    const STEP_ANGLE = 22; // degrees between consecutive chips on the dial arc
+
     const heroEl = document.getElementById('hero');
     const chapterEl = document.getElementById('chapter');
-    const handEl = document.getElementById('handUp');
-    const ambient1 = document.querySelector('.ambient.a1');
-    const ambient2 = document.querySelector('.ambient.a2');
+    const chapBoxEl = document.getElementById('chapBox');
+    const railEl = document.getElementById('rail');
+    const dialMover = document.getElementById('dialMover');
+    const dialRotor = document.getElementById('dialRotor');
+    const dialSvg = document.getElementById('dialSvg');
+    const chipsEl = document.getElementById('chips');
+    const handRig = document.getElementById('handRig');
+    const bgBase = document.getElementById('bgBase');
+    const iceCaustics = document.getElementById('iceCaustics');
+    const scrollCueEl = document.getElementById('scrollCue');
 
-    // Build chapter slides, arc chips, and progress rail
     const slides = [];
     const chipEls = [];
+    const chipFaces = [];
     const railBtns = [];
 
-    // Scroll target progress for each chapter (evenly spaced across Phase 2: 0.22 -> 0.98)
-    const chapterScrollStops = [0.22, 0.41, 0.60, 0.79, 0.98];
-
-    function scrollToProgress(p) {
-      const maxScroll = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
-      lenis.scrollTo(p * maxScroll, { duration: 1.15 });
-    }
-
+    // Build chapter slides, dial chips, and bottom progress rail
     steps.forEach((s, i) => {
       const chip = document.createElement('button');
       chip.type = 'button';
@@ -554,13 +713,18 @@
       chip.addEventListener('click', () => scrollToProgress(chapterScrollStops[i]));
       chipsEl.appendChild(chip);
       chipEls.push(chip);
+      chipFaces.push(chip.querySelector('.chip-face'));
 
       const slide = document.createElement('article');
       slide.className = 'chap-slide';
       slide.innerHTML = `
-        <div class="chap-head">
-          <span class="chap-badge">${s[0]}</span>
-          <span class="chap-kicker">HOW WE WORK</span>
+        <div class="line-mask">
+          <div class="line-inner chap-head-inner">
+            <div class="chap-head">
+              <span class="chap-badge">${s[0]}</span>
+              <span class="chap-kicker">HOW WE WORK</span>
+            </div>
+          </div>
         </div>
         <h2 class="serif">${s[1]}</h2>
         <p>${s[2]}</p>
@@ -568,9 +732,10 @@
       chapBoxEl.appendChild(slide);
       slides.push({
         root: slide,
-        head: slide.querySelector('.chap-head'),
-        title: slide.querySelector('h2'),
-        text: slide.querySelector('p')
+        headInner: slide.querySelector('.chap-head-inner'),
+        h2: slide.querySelector('h2'),
+        p: slide.querySelector('p'),
+        lines: []
       });
 
       const rBtn = document.createElement('button');
@@ -584,169 +749,283 @@
 
     const railNext = document.createElement('span');
     railNext.id = 'railNext';
-    railNext.textContent = 'UP NEXT \u2192 VISIT';
+    railNext.textContent = nextLabels[0];
     railEl.appendChild(railNext);
 
-    const nextLabels = ['UP NEXT \u2192 VISIT', 'UP NEXT \u2192 QUOTE', 'UP NEXT \u2192 CRAFT', 'UP NEXT \u2192 HANDOVER', 'READY TO START'];
+    // Split text element into visual lines wrapped in overflow-hidden .line-mask > .line-inner
+    function splitTextToMasks(el) {
+      if (!el.dataset.rawText) {
+        el.dataset.rawText = el.textContent.trim();
+      }
+      const words = el.dataset.rawText.split(/\s+/);
+      el.innerHTML = words.map(w => `<span class="word-tok" style="display:inline-block">${w}</span>`).join(' ');
+      const tokens = Array.from(el.querySelectorAll('.word-tok'));
+      const groups = [];
+      let currentTop = null;
+      let currentLine = [];
 
-    // Geometry helper for hand pivot + arc chips
-    function getGeometry() {
+      tokens.forEach(tok => {
+        const top = Math.round(tok.getBoundingClientRect().top);
+        if (currentTop === null || Math.abs(top - currentTop) <= 3) {
+          currentTop = currentTop === null ? top : currentTop;
+          currentLine.push(tok.textContent);
+        } else {
+          groups.push(currentLine.join(' '));
+          currentTop = top;
+          currentLine = [tok.textContent];
+        }
+      });
+      if (currentLine.length) groups.push(currentLine.join(' '));
+
+      el.innerHTML = groups
+        .map(line => `<span class="line-mask"><span class="line-inner">${line}</span></span>`)
+        .join('');
+      return Array.from(el.querySelectorAll('.line-inner'));
+    }
+
+    // Circular dial geometry (docked left off-screen centre, hero pre-dock bottom-centre)
+    function getDialGeometry() {
       const vw = window.innerWidth;
       const vh = window.innerHeight;
       const mobile = vw <= 700;
 
-      // Hand pivot (base of index/palm) anchored left-center so forearm exits left softly
-      const handW = handEl.offsetWidth || (mobile ? Math.min(vw * 0.68, 270) : Math.min(vw * 0.33, 430));
-      const handH = handEl.offsetHeight || handW * 2.145;
-      const wristToTip = handH * 0.62;
+      const radius = mobile ? Math.round(Math.min(vw * 0.72, 285)) : Math.round(Math.min(vw * 0.39, 540));
+      const dockX = mobile ? -radius * 0.42 : -radius * 0.48;
+      const dockY = mobile ? vh * 0.28 : vh * 0.50;
+      const arcRightX = dockX + radius;
 
-      const pivotX = mobile ? -vw * 0.04 : vw * 0.035;
-      const pivotY = mobile ? vh * 0.27 : vh * 0.50;
-      const tipRadius = mobile ? Math.min(vw * 0.44, 165) : Math.min(vw * 0.23, 330);
-      const chipRadius = mobile ? tipRadius + 56 : tipRadius + Math.min(vw * 0.08, 108);
+      const heroX = vw * 0.50;
+      const heroY = mobile ? vh * 1.12 : vh * 1.15;
+      const heroScale = mobile ? 0.56 : 0.62;
 
-      return { vw, vh, mobile, handW, handH, wristToTip, pivotX, pivotY, tipRadius, chipRadius };
+      const handW = handRig.offsetWidth || (mobile ? Math.min(vw * 0.62, 250) : Math.min(vw * 0.36, 480));
+      const handH = handRig.offsetHeight || handW * (900 / 675);
+
+      return { vw, vh, mobile, radius, dockX, dockY, arcRightX, heroX, heroY, heroScale, handW, handH };
     }
 
-    function positionChips() {
-      const g = getGeometry();
+    function layoutDial() {
+      const g = getDialGeometry();
+      const size = g.radius * 2;
+      const half = g.radius;
+
+      dialRotor.style.width = size + 'px';
+      dialRotor.style.height = size + 'px';
+      dialRotor.style.marginLeft = -half + 'px';
+      dialRotor.style.marginTop = -half + 'px';
+      dialRotor.style.transformOrigin = '50% 50%';
+
+      dialSvg.setAttribute('viewBox', `0 0 ${size} ${size}`);
+
+      // Build concentric dial arcs & precision degree ticks
+      const parts = [];
+      parts.push(`<circle cx="${half}" cy="${half}" r="${g.radius}" fill="none" stroke="rgba(14,21,21,0.24)" stroke-width="1.25"/>`);
+      parts.push(`<circle cx="${half}" cy="${half}" r="${g.radius - 26}" fill="none" stroke="rgba(14,21,21,0.12)" stroke-width="1" stroke-dasharray="3 6"/>`);
+
+      for (let deg = -125; deg <= 175; deg += 2.5) {
+        const rad = deg * Math.PI / 180;
+        const isChip = deg >= 0 && deg <= 88 && Math.abs(deg % STEP_ANGLE) < 0.01;
+        const isMed = Math.abs(deg % 11) < 0.01;
+        const len = isChip ? 20 : (isMed ? 12 : 6);
+        const rOut = g.radius;
+        const rIn = rOut - len;
+        const x1 = (half + Math.cos(rad) * rIn).toFixed(2);
+        const y1 = (half + Math.sin(rad) * rIn).toFixed(2);
+        const x2 = (half + Math.cos(rad) * rOut).toFixed(2);
+        const y2 = (half + Math.sin(rad) * rOut).toFixed(2);
+        const stroke = isChip ? 'rgba(14,21,21,0.56)' : (isMed ? 'rgba(14,21,21,0.32)' : 'rgba(14,21,21,0.17)');
+        const sw = isChip ? 1.75 : 1;
+        parts.push(`<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="${stroke}" stroke-width="${sw}"/>`);
+      }
+      dialSvg.innerHTML = parts.join('');
+
+      // Position chips 01-05 directly along the dial arc
       chipEls.forEach((chip, i) => {
-        // Chips sit at exact hand angles 64deg -> 116deg (relative to horizontal: -26deg -> +26deg)
-        const angleDeg = -26 + i * 13;
-        const rad = angleDeg * Math.PI / 180;
-        const cx = g.pivotX + Math.cos(rad) * g.chipRadius;
-        const cy = g.pivotY + Math.sin(rad) * g.chipRadius;
-        chip.style.left = cx + 'px';
-        chip.style.top = cy + 'px';
-        chip._baseRot = angleDeg * 0.35;
+        const angleRad = (i * STEP_ANGLE) * Math.PI / 180;
+        const cx = half + Math.cos(angleRad) * g.radius;
+        const cy = half + Math.sin(angleRad) * g.radius;
+        chip.style.left = cx.toFixed(2) + 'px';
+        chip.style.top = cy.toFixed(2) + 'px';
       });
     }
-    positionChips();
-    window.addEventListener('resize', positionChips);
 
-    // Lenis smooth scroll + GSAP ScrollTrigger sync
+    // Lenis smooth scroll synced with GSAP ScrollTrigger
     const lenis = new Lenis({ lerp: 0.085, syncTouch: false });
     lenis.on('scroll', ScrollTrigger.update);
 
-    // Nav & scroll cue links
+    function scrollToProgress(p) {
+      const maxScroll = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
+      lenis.scrollTo(p * maxScroll, { duration: 1.25 });
+    }
+
     document.querySelectorAll('[data-jump]').forEach(el => {
       el.addEventListener('click', e => {
         e.preventDefault();
         scrollToProgress(parseFloat(el.dataset.jump));
       });
     });
-    document.getElementById('scrollCue').addEventListener('click', () => scrollToProgress(0.22));
+    scrollCueEl.addEventListener('click', () => scrollToProgress(chapterScrollStops[0]));
 
-    // Hero & Chapter NiceCrate Scrubbed Timeline (0 -> 1 over 250vh)
-    const wordItems = gsap.utils.toArray('.words .w-item');
-    const heroLines = gsap.utils.toArray('h1 .hero-line');
-    const proofItems = gsap.utils.toArray('.proof');
-    const scrollCueEl = document.getElementById('scrollCue');
-
-    // Initial states
-    gsap.set(slides.map(s => [s.head, s.title, s.text]).flat(), { opacity: 0, y: 40, scale: 0.8 });
-    gsap.set(chipEls, { opacity: 0, y: 120, scale: 0.8 });
-    gsap.set(railEl, { opacity: 0, y: 36, scale: 0.85 });
-
-    const tl = gsap.timeline({ paused: true });
-
-    // PHASE 1 (0.00 -> 0.22): Hero recedes toward center staggered -> Chips & Chapter 01 rise into place
-    tl.to(heroLines, {
-      opacity: 0,
-      scale: 0.85,
-      y: -40,
-      duration: 0.095,
-      stagger: 0.018,
-      ease: 'power2.in'
-    }, 0.00);
-
-    tl.to(wordItems, {
-      opacity: 0,
-      scale: 0.85,
-      y: -34,
-      x: 18,
-      duration: 0.085,
-      stagger: 0.016,
-      ease: 'power2.in'
-    }, 0.005);
-
-    tl.to(scrollCueEl, {
-      opacity: 0,
-      scale: 0.82,
-      y: -24,
-      duration: 0.07,
-      ease: 'power2.in'
-    }, 0.00);
-
-    tl.to(proofItems, {
-      opacity: 0,
-      scale: 0.85,
-      y: -28,
-      duration: 0.08,
-      stagger: 0.015,
-      ease: 'power2.in'
-    }, 0.01);
-
-    // Simultaneously: chips ride up from below along arc & settle
-    chipEls.forEach((chip, i) => {
-      tl.fromTo(chip,
-        { opacity: 0, y: 120, scale: 0.8, rotation: (chip._baseRot || 0) + 18 },
-        { opacity: 1, y: 0, scale: 1, rotation: chip._baseRot || 0, duration: 0.10, ease: 'power3.out' },
-        0.075 + i * 0.014
-      );
-    });
-
-    // Chapter 01 elements appear in place right as hero clears (scale .8 -> 1, y 40 -> 0, opacity 0 -> 1)
-    tl.fromTo([slides[0].head, slides[0].title, slides[0].text],
-      { opacity: 0, y: 40, scale: 0.8 },
-      { opacity: 1, y: 0, scale: 1, duration: 0.09, stagger: 0.018, ease: 'power3.out' },
-      0.125
-    );
-
-    tl.fromTo(railEl,
-      { opacity: 0, y: 36, scale: 0.85 },
-      { opacity: 1, y: 0, scale: 1, duration: 0.085, ease: 'power3.out' },
-      0.135
-    );
-
-    // PHASE 2 (0.20 -> 1.00): Scrubbed chapter transitions (01 -> 02 -> 03 -> 04 -> 05)
-    // Midpoints between chapter stops [0.22, 0.41, 0.60, 0.79, 0.98]:
-    const swapPoints = [0.30, 0.50, 0.69, 0.88];
-    swapPoints.forEach((at, idx) => {
-      const outSlide = slides[idx];
-      const inSlide = slides[idx + 1];
-      tl.to([outSlide.head, outSlide.title, outSlide.text], {
-        opacity: 0,
-        y: -36,
-        scale: 0.85,
-        duration: 0.07,
-        stagger: 0.012,
-        ease: 'power2.in'
-      }, at - 0.04);
-
-      tl.fromTo([inSlide.head, inSlide.title, inSlide.text],
-        { opacity: 0, y: 40, scale: 0.8 },
-        { opacity: 1, y: 0, scale: 1, duration: 0.08, stagger: 0.015, ease: 'power3.out' },
-        at + 0.01
-      );
-    });
-
-    // Hold timeline end cleanly at 1.0
-    tl.to({}, { duration: 0.02 }, 0.98);
-
+    // Master scrubbed state driven by one pinned ScrollTrigger (+=400%)
+    const dialState = { rot: 28, dockMix: 0 };
+    let masterTl = null;
+    let mainST = null;
     let scrollProgress = 0;
-    const st = ScrollTrigger.create({
-      trigger: '#spacer',
-      start: 'top top',
-      end: 'bottom bottom',
-      scrub: 0.6,
-      onUpdate: self => {
-        scrollProgress = self.progress;
-        tl.progress(scrollProgress);
-      }
-    });
 
-    // Active chip & rail state synced to hand angle
+    function buildMasterTimeline() {
+      if (mainST) mainST.kill();
+      if (masterTl) masterTl.kill();
+
+      layoutDial();
+      slides.forEach(s => {
+        const hLines = splitTextToMasks(s.h2);
+        const pLines = splitTextToMasks(s.p);
+        s.lines = [s.headInner, ...hLines, ...pLines];
+      });
+
+      const heroWordsAndHead = gsap.utils.toArray('.words .hero-exit-line, h1 .hero-exit-line');
+      const heroProofLines = gsap.utils.toArray('.proof .hero-exit-line');
+
+      // Initial line-mask positions (no opacity fades anywhere!)
+      gsap.set([...heroWordsAndHead, ...heroProofLines], { yPercent: 0 });
+      gsap.set(scrollCueEl, { yPercent: 0 });
+      gsap.set(railEl, { yPercent: 115 });
+      slides.forEach(s => gsap.set(s.lines, { yPercent: 112 }));
+      dialState.rot = 28;
+      dialState.dockMix = 0;
+
+      const tl = gsap.timeline({ paused: true, defaults: { ease: 'none' } });
+
+      // ===================================================================
+      // PHASE 1 (0.000 -> 0.160): Hero -> Chapter 01
+      // 1a. Dial rotates in place ~14deg (28 -> 14) while hero lines mask-exit upward
+      // 1b. Dial moves up/left to dock (dockMix 0 -> 1) & rotates 14 -> 0deg
+      // 1c. Chapter 01 lines & rail mask-enter from bottom edge staggered
+      // ===================================================================
+      tl.to(dialState, { rot: 14, duration: 0.065, ease: 'none' }, 0.000);
+
+      heroWordsAndHead.forEach((line, idx) => {
+        tl.to(line, {
+          yPercent: -112,
+          duration: 0.036,
+          ease: 'power2.in'
+        }, idx * 0.0045);
+      });
+      heroProofLines.forEach((line, idx) => {
+        tl.to(line, {
+          yPercent: -112,
+          duration: 0.034,
+          ease: 'power2.in'
+        }, 0.008 + idx * 0.004);
+      });
+      tl.to(scrollCueEl, {
+        yPercent: -120,
+        duration: 0.032,
+        ease: 'power2.in'
+      }, 0.004);
+
+      tl.to(dialState, {
+        dockMix: 1,
+        rot: 0,
+        duration: 0.070,
+        ease: 'power2.inOut'
+      }, 0.065);
+
+      slides[0].lines.forEach((line, idx) => {
+        tl.fromTo(line,
+          { yPercent: 112 },
+          { yPercent: 0, duration: 0.038, ease: 'power3.out' },
+          0.114 + idx * 0.0065
+        );
+      });
+      tl.fromTo(railEl,
+        { yPercent: 115 },
+        { yPercent: 0, duration: 0.042, ease: 'power3.out' },
+        0.118
+      );
+
+      // ===================================================================
+      // PHASE 2 (0.160 -> 1.000): 5 Chapters with exact NiceCrate cadence
+      // Per chapter:
+      //   dwell hold (0.048) ->
+      //   lead-in rotation only, text static (0.032) ->
+      //   chapter lines mask-exit upward staggered (0.036) ->
+      //   pure-rotation dead zone, no text (0.036) ->
+      //   next chapter lines mask-enter staggered (0.046) ->
+      //   dwell hold (0.048)
+      // ===================================================================
+      const DWELL = 0.048;
+      const TRANS = 0.150;
+      const LEAD_IN = 0.032;
+      const EXIT_DUR = 0.036;
+      const DEAD_ZONE = 0.036;
+
+      for (let i = 0; i < 4; i++) {
+        const tTrans = 0.160 + DWELL + i * (TRANS + DWELL);
+        const targetRot = -(i + 1) * STEP_ANGLE;
+        const outSlide = slides[i];
+        const inSlide = slides[i + 1];
+
+        // Continuous linear dial rotation across full transition (static during dwells)
+        tl.to(dialState, {
+          rot: targetRot,
+          duration: TRANS,
+          ease: 'none'
+        }, tTrans);
+
+        // After lead-in rotation, outgoing chapter lines mask-exit upward staggered
+        const tExitStart = tTrans + LEAD_IN;
+        const outStagger = outSlide.lines.length > 1
+          ? Math.min(0.006, 0.014 / outSlide.lines.length)
+          : 0;
+        const singleOutDur = EXIT_DUR - outStagger * Math.max(0, outSlide.lines.length - 1);
+
+        outSlide.lines.forEach((line, li) => {
+          tl.to(line, {
+            yPercent: -112,
+            duration: Math.max(0.018, singleOutDur),
+            ease: 'power2.in'
+          }, tExitStart + li * outStagger);
+        });
+
+        // Pure-rotation dead zone: [tExitStart + EXIT_DUR, tEnterStart] -> NO text visible
+        const tEnterStart = tExitStart + EXIT_DUR + DEAD_ZONE;
+        const enterWindow = (tTrans + TRANS) - tEnterStart;
+        const inStagger = inSlide.lines.length > 1
+          ? Math.min(0.007, 0.018 / inSlide.lines.length)
+          : 0;
+        const singleInDur = enterWindow - inStagger * Math.max(0, inSlide.lines.length - 1);
+
+        inSlide.lines.forEach((line, li) => {
+          tl.fromTo(line,
+            { yPercent: 112 },
+            { yPercent: 0, duration: Math.max(0.020, singleInDur), ease: 'power3.out' },
+            tEnterStart + li * inStagger
+          );
+        });
+      }
+
+      // Final Chapter 05 dwell hold to 1.000
+      tl.to({}, { duration: DWELL }, 1.000 - DWELL);
+
+      masterTl = tl;
+      masterTl.progress(scrollProgress);
+
+      mainST = ScrollTrigger.create({
+        trigger: '#scrollTrack',
+        pin: '#scene',
+        start: 'top top',
+        end: '+=400%',
+        scrub: 1,
+        anticipatePin: 1,
+        onUpdate: self => {
+          scrollProgress = self.progress;
+          masterTl.progress(scrollProgress);
+        }
+      });
+    }
+
+    // Active chip, rail & chapter hit-test synced to dial rotation
     let activeChapter = -1;
     function setActiveChapter(idx) {
       if (idx === activeChapter) return;
@@ -761,25 +1040,21 @@
     }
     setActiveChapter(0);
 
-    window.addEventListener('load', () => {
-      positionChips();
-      ScrollTrigger.refresh();
-    });
-
-    // Heavy pointer physics: lerp 0.045 + inertial velocity tilt, fingertip locked at cursor
+    // Why Zero cursor physics: heavy lerp + bottom-centre anchor + rotateX depth tilt + reach/retract
     const clamp = gsap.utils.clamp;
     const smoothstep = t => t * t * (3 - 2 * t);
+    const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-    let mx = window.innerWidth * (window.innerWidth <= 700 ? 0.54 : 0.56);
-    let my = window.innerHeight * (window.innerWidth <= 700 ? 0.22 : 0.18);
+    let mx = window.innerWidth * 0.54;
+    let my = window.innerHeight * 0.34;
     let cx = mx;
     let cy = my;
     let vx = 0;
-    let tilt = 0;
     let lastMoveX = mx;
+    let velRoll = 0;
 
     window.addEventListener('pointermove', e => {
-      vx = clamp(-40, 40, e.clientX - lastMoveX);
+      vx = clamp(-45, 45, e.clientX - lastMoveX);
       lastMoveX = e.clientX;
       mx = e.clientX;
       my = e.clientY;
@@ -789,58 +1064,117 @@
     gsap.ticker.add((time, deltaTime) => {
       lenis.raf(time * 1000);
 
-      // Frame-rate normalized heavy lerp (0.045 at 60fps)
       const dtRatio = clamp(0.2, 3, (deltaTime || 16.667) / 16.667);
-      const alpha = 1 - Math.pow(1 - 0.045, dtRatio);
-      const alphaTilt = 1 - Math.pow(1 - 0.055, dtRatio);
+      const alphaPos = reducedMotion ? 0.25 : 1 - Math.pow(1 - 0.045, dtRatio);
+      const alphaRoll = reducedMotion ? 0.25 : 1 - Math.pow(1 - 0.06, dtRatio);
 
-      cx += (mx - cx) * alpha;
-      cy += (my - cy) * alpha;
+      cx += (mx - cx) * alphaPos;
+      cy += (my - cy) * alphaPos;
       vx *= Math.pow(0.88, dtRatio);
 
-      const targetTilt = clamp(-16, 16, (mx - cx) * 0.042 + vx * 0.15);
-      tilt += (targetTilt - tilt) * alphaTilt;
+      const targetRoll = clamp(-12, 12, (mx - cx) * 0.032 + vx * 0.14);
+      velRoll += (targetRoll - velRoll) * alphaRoll;
 
-      // Phase 1: 0 -> 0.20 | Phase 2: 0.20 -> 1.00
-      const t = smoothstep(clamp(0, 1, scrollProgress / 0.20));
-      const cp = clamp(0, 1, (scrollProgress - 0.20) / 0.80);
+      const g = getDialGeometry();
 
-      // Hand rotation: cursor tilt -> 64deg (Phase 1), then 64deg -> 116deg (Phase 2)
-      const scrollRot = 64 + 52 * cp;
-      const rot = tilt * (1 - t) + scrollRot * t;
+      // Apply dial position, scale & rotation (meter IN FRONT of fixed finger)
+      const curDialX = g.heroX + (g.dockX - g.heroX) * dialState.dockMix;
+      const curDialY = g.heroY + (g.dockY - g.heroY) * dialState.dockMix;
+      const curDialScale = g.heroScale + (1 - g.heroScale) * dialState.dockMix;
 
-      // Fingertip destination along the left-center clock-hand arc
-      const g = getGeometry();
-      const handAngleRad = (scrollRot - 90) * Math.PI / 180;
-      const arcTipX = g.pivotX + Math.cos(handAngleRad) * g.tipRadius;
-      const arcTipY = g.pivotY + Math.sin(handAngleRad) * g.tipRadius;
+      dialMover.style.transform = `translate3d(${curDialX.toFixed(2)}px, ${curDialY.toFixed(2)}px, 0) scale(${curDialScale.toFixed(4)})`;
+      dialRotor.style.transform = `rotate(${dialState.rot.toFixed(3)}deg)`;
 
-      const tipX = cx + (arcTipX - cx) * t;
-      const tipY = cy + (arcTipY - cy) * t;
-
-      // Keep transform-origin at exact fingertip (60%w, 7.5%h)
-      const w = handEl.offsetWidth || g.handW;
-      const h = handEl.offsetHeight || g.handH;
-      const fx = w * 0.60;
-      const fy = h * 0.075;
-
-      handEl.style.transform = `translate3d(${(tipX - fx).toFixed(2)}px, ${(tipY - fy).toFixed(2)}px, 0) rotate(${rot.toFixed(3)}deg)`;
-
-      // Subtle continuous ambient cloud drift synced with hand & scroll
-      const driftX = (cx / g.vw - 0.5) * -28;
-      const driftY = (cy / g.vh - 0.5) * -20 - scrollProgress * 60;
-      ambient1.style.transform = `translate3d(${driftX.toFixed(1)}px, ${driftY.toFixed(1)}px, 0)`;
-      ambient2.style.transform = `translate3d(${(-driftX * 0.8).toFixed(1)}px, ${(scrollProgress * 50).toFixed(1)}px, 0)`;
-
-      // Active chapter synced with hand sweep 64->116deg
-      const chapterEntered = scrollProgress >= 0.11;
-      const idx = clamp(0, 4, Math.round(cp * 4));
-      if (chapterEntered !== (heroEl.style.pointerEvents === 'none')) {
-        chapterEl.classList.toggle('active', chapterEntered);
-        chapterEl.setAttribute('aria-hidden', chapterEntered ? 'false' : 'true');
-        heroEl.style.pointerEvents = chapterEntered ? 'none' : 'auto';
+      // Keep chip numerals upright while riding the rotating arc
+      const counterDeg = (-dialState.rot).toFixed(3);
+      for (let i = 0; i < chipFaces.length; i++) {
+        const isOn = i === activeChapter;
+        chipFaces[i].style.transform = `rotate(${counterDeg}deg) scale(${isOn ? 1.14 : 1})`;
       }
-      setActiveChapter(idx);
+
+      // Sync active chapter index with dial angle passing the fixed 0deg horizontal finger
+      const angleChapter = clamp(0, 4, Math.round(-dialState.rot / STEP_ANGLE));
+      setActiveChapter(angleChapter);
+
+      // Anchor kinematics in Hero: bottom-centre anchor -> cursor fingertip
+      const anchorX = g.vw * 0.50;
+      const anchorY = g.vh * 1.12;
+      const dx = cx - anchorX;
+      const dy = cy - anchorY; // negative when cursor is above bottom edge
+      const dist = Math.hypot(dx, dy);
+
+      // Subtract ~4.2deg natural wrist-to-tip slant of asset so wrist aligns to bottom-centre
+      const aimDeg = clamp(-46, 46, Math.atan2(dx, -dy) * 180 / Math.PI - 4.2);
+      const heroDepthX = clamp(-42, -24, -44 + (dist / Math.max(1, g.vh)) * 18);
+      const L0 = g.handH * 0.905;
+      const cosF = Math.cos(heroDepthX * Math.PI / 180);
+      const heroReach = clamp(0.88, 1.46, (dist * 1.08) / Math.max(1, L0 * cosF));
+
+      // Fixed horizontal right-pointing finger in Chapter mode (finger fixed, meter rotates!)
+      const needleTipX = g.arcRightX - (g.mobile ? 40 : 58);
+      const needleTipY = g.dockY;
+      const needleRotZ = 90.0;
+      const needleDepthX = -15.0;
+      const needleReach = g.mobile ? 1.15 : 1.08;
+
+      // Transition blend across Hero -> Chapter dock phase (0.04 -> 0.135)
+      const t = smoothstep(clamp(0, 1, (scrollProgress - 0.04) / 0.095));
+
+      const tipX = cx + (needleTipX - cx) * t;
+      const tipY = cy + (needleTipY - cy) * t;
+      const rotZ = aimDeg + (needleRotZ - aimDeg) * t;
+      const rotX = heroDepthX + (needleDepthX - heroDepthX) * t;
+      const rotY = velRoll * (1 - t);
+      const reach = heroReach + (needleReach - heroReach) * t;
+
+      // Keep transform-origin locked at exact fingertip (60% x, 7.5% y)
+      const fx = g.handW * 0.60;
+      const fy = g.handH * 0.075;
+      handRig.style.transform =
+        `translate3d(${(tipX - fx).toFixed(2)}px, ${(tipY - fy).toFixed(2)}px, 0) ` +
+        `rotateZ(${rotZ.toFixed(3)}deg) ` +
+        `rotateX(${rotX.toFixed(2)}deg) ` +
+        `rotateY(${rotY.toFixed(2)}deg) ` +
+        `scale(${reach.toFixed(4)})`;
+
+      // Subtle underwater base & caustic refraction drift
+      const driftX = (cx / g.vw - 0.5) * -18 * (1 - t * 0.6);
+      const driftY = (cy / g.vh - 0.5) * -14 * (1 - t * 0.6);
+      bgBase.style.transform = `translate3d(${driftX.toFixed(1)}px, ${driftY.toFixed(1)}px, 0)`;
+      iceCaustics.style.transform = `translate3d(${(-driftX * 0.65).toFixed(1)}px, ${(-driftY * 0.65).toFixed(1)}px, 0)`;
+
+      // Toggle hero/chapter pointer-events cleanly
+      const chapterActive = scrollProgress >= 0.105;
+      if (chapterActive !== (heroEl.style.pointerEvents === 'none')) {
+        chapterEl.classList.toggle('active', chapterActive);
+        chapterEl.setAttribute('aria-hidden', chapterActive ? 'false' : 'true');
+        heroEl.style.pointerEvents = chapterActive ? 'none' : 'auto';
+      }
+    });
+
+    // Build initial timeline, then re-split text masks once web fonts settle & on width resize
+    buildMasterTimeline();
+    let lastWidth = window.innerWidth;
+
+    if (document.fonts && document.fonts.ready) {
+      document.fonts.ready.then(() => {
+        buildMasterTimeline();
+        ScrollTrigger.refresh();
+      });
+    }
+
+    let resizeTimer = null;
+    window.addEventListener('resize', () => {
+      clearTimeout(resizeTimer);
+      resizeTimer = setTimeout(() => {
+        if (window.innerWidth !== lastWidth) {
+          lastWidth = window.innerWidth;
+          buildMasterTimeline();
+        } else {
+          layoutDial();
+        }
+        ScrollTrigger.refresh();
+      }, 120);
     });
   </script>
 </body>
