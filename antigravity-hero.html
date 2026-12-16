@@ -36,7 +36,7 @@
       z-index: 0;
       overflow: hidden;
       background:
-        radial-gradient(62% 54% at 50% 40%, #FFFFFF 0%, #F5F3EE 66%, #ECEFEA 100%);
+        url('assets/bg-teal.webp') center/cover no-repeat;
       pointer-events: none;
     }
     .ambient {
@@ -66,24 +66,16 @@
       height: auto;
       left: 0;
       top: 0;
-      opacity: 0.92;
+      opacity: 1;
       will-change: transform;
       transform-origin: 62% 3%;
-      filter: blur(6px) url(#greenGhost) drop-shadow(0 26px 52px rgba(22, 92, 56, 0.28));
+      filter: drop-shadow(0 26px 52px rgba(10,60,40,.35));
       user-select: none;
       -webkit-user-drag: none;
     }
 
     /* Frosted glass veil over the hand, strictly behind UI/text */
-    #blur {
-      position: fixed;
-      inset: 0;
-      z-index: 1;
-      backdrop-filter: blur(10px) saturate(1.08);
-      -webkit-backdrop-filter: blur(10px) saturate(1.08);
-      background: rgba(245, 243, 238, 0.10);
-      pointer-events: none;
-    }
+    #blur{display:none}
 
     /* Fixed symmetrical black notched nav */
     header {
@@ -468,7 +460,7 @@
   <div id="stage" aria-hidden="true">
     <div class="ambient a1"></div>
     <div class="ambient a2"></div>
-    <img id="handUp" src="assets/hand-up.webp" alt="">
+    <img id="handUp" src="assets/hand-green.webp" alt="">
   </div>
   <div id="blur" aria-hidden="true"></div>
 
